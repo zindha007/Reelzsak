@@ -1,0 +1,4051 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="liquid-glass" data-accent="violet" data-perf="balanced">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>ReelZ AI — Video &amp; Image Studio</title>
+<style>
+  :root {
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bg: #080a10;
+    --bg-mesh-1: rgba(139, 92, 246, 0.20);
+    --bg-mesh-2: rgba(236, 72, 153, 0.14);
+    --surface: #121520;
+    --surface-2: #181c2a;
+    --surface-elev: #1d2233;
+    --header-bg: rgba(12, 14, 22, 0.94);
+    --dock-bg: rgba(18, 21, 32, 0.96);
+    --drawer-bg: #0d0f16;
+    --modal-bg: #111420;
+    --input-bg: #0c0f18;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --text: #f3f5fa;
+    --text-2: #a5aec4;
+    --text-3: #727c96;
+    --accent: #8b5cf6;
+    --accent-2: #ec4899;
+    --accent-soft: rgba(139, 92, 246, 0.16);
+    --accent-border: rgba(139, 92, 246, 0.45);
+    --accent-grad: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+    --ok: #10b981;
+    --ok-soft: rgba(16, 185, 129, 0.15);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.15);
+    --err: #ef4444;
+    --err-soft: rgba(239, 68, 68, 0.15);
+    --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.34);
+    --shadow-dock: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --radius-xl: 24px;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --motion: 180ms;
+  }
+
+  [data-theme="obsidian"] {
+    --bg: #000000;
+    --bg-mesh-1: rgba(139, 92, 246, 0.10);
+    --bg-mesh-2: rgba(236, 72, 153, 0.06);
+    --surface: #0d0f14;
+    --surface-2: #141720;
+    --surface-elev: #1a1e2a;
+    --header-bg: rgba(5, 6, 9, 0.96);
+    --dock-bg: rgba(14, 16, 22, 0.97);
+    --drawer-bg: #08090d;
+    --modal-bg: #0e1017;
+    --input-bg: #06070a;
+  }
+  [data-theme="midnight"] {
+    --bg: #060b18;
+    --bg-mesh-1: rgba(59, 130, 246, 0.20);
+    --bg-mesh-2: rgba(139, 92, 246, 0.15);
+    --surface: #0f172a;
+    --surface-2: #16213a;
+    --surface-elev: #1c2a4a;
+    --header-bg: rgba(8, 13, 28, 0.95);
+    --dock-bg: rgba(15, 23, 42, 0.97);
+    --drawer-bg: #0a1020;
+    --modal-bg: #0f172a;
+    --input-bg: #091020;
+  }
+  [data-theme="nord"] {
+    --bg: #1b202b;
+    --bg-mesh-1: rgba(136, 192, 208, 0.16);
+    --bg-mesh-2: rgba(129, 161, 193, 0.14);
+    --surface: #242a38;
+    --surface-2: #2d3546;
+    --surface-elev: #353e52;
+    --header-bg: rgba(27, 32, 43, 0.95);
+    --dock-bg: rgba(36, 42, 56, 0.97);
+    --drawer-bg: #1e2430;
+    --modal-bg: #242a38;
+    --input-bg: #1a1f2a;
+  }
+  [data-theme="light"] {
+    --bg: #f3f5fa;
+    --bg-mesh-1: rgba(139, 92, 246, 0.14);
+    --bg-mesh-2: rgba(236, 72, 153, 0.10);
+    --surface: #ffffff;
+    --surface-2: #eef1f8;
+    --surface-elev: #e6ebf5;
+    --header-bg: rgba(246, 248, 252, 0.95);
+    --dock-bg: rgba(255, 255, 255, 0.97);
+    --drawer-bg: #f6f7fb;
+    --modal-bg: #ffffff;
+    --input-bg: #f1f4fa;
+    --border: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.18);
+    --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --text: #0f172a;
+    --text-2: #475569;
+    --text-3: #64748b;
+    --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.07);
+    --shadow-dock: 0 12px 30px rgba(15, 23, 42, 0.14);
+  }
+
+  [data-accent="coral"] {
+    --accent: #ed5564; --accent-2: #fb7185;
+    --accent-soft: rgba(237, 85, 100, 0.16);
+    --accent-border: rgba(237, 85, 100, 0.48);
+    --accent-grad: linear-gradient(135deg, #ed5564 0%, #fb7185 100%);
+  }
+  [data-accent="cyan"] {
+    --accent: #06b6d4; --accent-2: #3b82f6;
+    --accent-soft: rgba(6, 182, 212, 0.16);
+    --accent-border: rgba(6, 182, 212, 0.48);
+    --accent-grad: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+  }
+  [data-accent="emerald"] {
+    --accent: #10b981; --accent-2: #14b8a6;
+    --accent-soft: rgba(16, 185, 129, 0.16);
+    --accent-border: rgba(16, 185, 129, 0.48);
+    --accent-grad: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+  }
+  [data-accent="amber"] {
+    --accent: #f59e0b; --accent-2: #f97316;
+    --accent-soft: rgba(245, 158, 11, 0.16);
+    --accent-border: rgba(245, 158, 11, 0.48);
+    --accent-grad: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);
+  }
+
+  /* Performance tier rules: blur ONLY on header and dock in Ultra */
+  [data-perf="ultra"] .top-bar {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--bg) 74%, transparent);
+  }
+  [data-perf="ultra"] .dock-pill,
+  [data-perf="ultra"] .dock-orb {
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+  }
+  [data-perf="lite"] {
+    --motion: 0ms;
+    --shadow-card: none;
+    --shadow-dock: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+  [data-perf="lite"] body {
+    background-image: none;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; width: 100%; overflow-x: hidden; }
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(640px 420px at 12% -6%, var(--bg-mesh-1), transparent 70%),
+      radial-gradient(540px 380px at 92% 4%, var(--bg-mesh-2), transparent 70%);
+    background-attachment: fixed;
+    color: var(--text);
+    line-height: 1.45;
+    min-height: 100dvh;
+    font-size: 14px;
+  }
+  button, input, textarea, select { font-family: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; padding: 0; }
+  img, video, canvas { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent); text-decoration: none; }
+  .hidden { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+  /* Header */
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    padding: calc(10px + var(--safe-top)) 16px 10px;
+  }
+  .top-bar-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #272a33, #11131a);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--highlight);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-3);
+    white-space: nowrap;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    transition: border-color var(--motion), background var(--motion);
+  }
+  .status-pill:hover { border-color: var(--border-strong); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; background: var(--warn); }
+  .dot.ok { background: var(--ok); }
+  .dot.demo { background: var(--accent); }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-2);
+    transition: color var(--motion), border-color var(--motion), background var(--motion);
+    flex-shrink: 0;
+  }
+  .icon-btn:hover { color: var(--text); border-color: var(--border-strong); }
+
+  /* Main layout */
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 16px 14px calc(108px + var(--safe-bottom));
+  }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-card), var(--highlight);
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card-sm { padding: 12px 14px; border-radius: var(--radius-lg); }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .card-sub { font-size: 12px; color: var(--text-3); }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Banner */
+  .banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 13px 15px;
+    border-radius: var(--radius-lg);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    margin-bottom: 14px;
+  }
+  .banner-text { flex: 1; min-width: 190px; }
+  .banner-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .banner-desc { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Segmented control */
+  .seg {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+  .seg-btn {
+    height: 36px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background var(--motion), color var(--motion);
+  }
+  .seg-btn.active {
+    background: var(--accent-grad);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.28);
+  }
+
+  /* Inputs */
+  .field { margin-bottom: 12px; }
+  .field:last-child { margin-bottom: 0; }
+  .input, .textarea, .select {
+    width: 100%;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 11px 13px;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color var(--motion);
+  }
+  .input:focus, .textarea:focus, .select:focus { border-color: var(--accent); }
+  .textarea { resize: vertical; min-height: 98px; line-height: 1.5; }
+  .textarea.compact { min-height: 68px; }
+  .input-row { display: flex; gap: 8px; align-items: center; }
+  .input-row .input { flex: 1; min-width: 0; }
+
+  /* Chips & Pills */
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 30px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+    white-space: nowrap;
+    transition: background var(--motion), color var(--motion), border-color var(--motion);
+  }
+  .chip:hover { color: var(--text); border-color: var(--border-strong); }
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--text);
+  }
+  .pill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+    gap: 6px;
+  }
+  .pill-opt {
+    height: 38px;
+    border-radius: 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+    transition: background var(--motion), border-color var(--motion), color var(--motion);
+  }
+  .pill-opt small { font-size: 9px; font-weight: 500; opacity: 0.72; margin-top: 1px; }
+  .pill-opt.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  .pill-opt:disabled { opacity: 0.42; cursor: not-allowed; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 15px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    white-space: nowrap;
+    transition: opacity var(--motion), border-color var(--motion), background var(--motion);
+  }
+  .btn:hover { border-color: var(--border-strong); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-sm { height: 32px; padding: 0 11px; border-radius: 10px; font-size: 12px; gap: 5px; }
+  .btn-xs { height: 28px; padding: 0 9px; border-radius: 8px; font-size: 11px; gap: 4px; }
+  .btn-primary {
+    background: var(--accent-grad);
+    border-color: transparent;
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(139, 92, 246, 0.28);
+  }
+  .btn-primary:hover { opacity: 0.94; border-color: transparent; }
+  .btn-lg { height: 48px; border-radius: 15px; font-size: 15px; font-weight: 700; width: 100%; }
+  .btn-soft { background: var(--accent-soft); border-color: var(--accent-border); color: var(--text); }
+  .btn-ok { background: var(--ok-soft); border-color: rgba(16,185,129,0.4); color: var(--ok); }
+  .btn-danger { background: var(--err-soft); border-color: rgba(239,68,68,0.4); color: var(--err); }
+
+  /* Model cards */
+  .model-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .model-grid.three { grid-template-columns: repeat(3, 1fr); }
+  .model-card {
+    text-align: left;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    transition: border-color var(--motion), background var(--motion);
+  }
+  .model-card.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .model-name { font-size: 13px; font-weight: 700; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .model-meta { font-size: 11px; color: var(--text-3); }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: var(--surface-elev);
+    color: var(--text-2);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .badge.free { background: var(--ok-soft); color: var(--ok); border-color: rgba(16,185,129,0.35); }
+  .badge.paid { background: var(--warn-soft); color: var(--warn); border-color: rgba(245,158,11,0.4); }
+  .badge.err { background: var(--err-soft); color: var(--err); border-color: rgba(239,68,68,0.4); }
+  .badge.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+
+  /* Inline notice */
+  .hint {
+    font-size: 11.5px;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 8px 11px;
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+  .hint.warn {
+    background: var(--warn-soft);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: var(--text);
+  }
+
+  /* Grid helpers */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .studio-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (max-width: 560px) {
+    .grid-2, .model-grid, .model-grid.three { grid-template-columns: 1fr; }
+    .brand-sub { display: none; }
+  }
+  @media (min-width: 760px) {
+    .studio-grid.split { grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+  }
+
+  /* Ref thumbnails */
+  .ref-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .thumb-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .thumb-item {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: var(--input-bg);
+  }
+  .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb-rm {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.78);
+    color: #fff;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Toggle switch (explicit pixel placement) */
+  .switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+  }
+  .switch-btn {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--surface-elev);
+    border: 1px solid var(--border-strong);
+    flex-shrink: 0;
+    transition: background var(--motion), border-color var(--motion);
+  }
+  .switch-btn[aria-checked="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .switch-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.35);
+    transition: left var(--motion);
+  }
+  .switch-btn[aria-checked="true"] .switch-knob { left: 22px; }
+
+  /* Progress bar */
+  .prog-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--surface-elev);
+    overflow: hidden;
+    margin: 8px 0;
+  }
+  .prog-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent-grad);
+    width: 0%;
+    transition: width 220ms linear;
+  }
+
+  /* Job & media cards */
+  .job-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .job-card:last-child { margin-bottom: 0; }
+  .media-box {
+    width: 100%;
+    border-radius: 13px;
+    overflow: hidden;
+    background: #05060a;
+    border: 1px solid var(--border);
+    margin: 10px 0;
+    position: relative;
+  }
+  .media-box video, .media-box img, .media-box canvas {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    margin: 0 auto;
+  }
+  .demo-ribbon {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(10, 12, 20, 0.82);
+    border: 1px solid var(--accent-border);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+  }
+
+  /* Inspiration prompt cards */
+  .inspo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .inspo-card {
+    text-align: left;
+    padding: 12px;
+    border-radius: 15px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: border-color var(--motion);
+  }
+  .inspo-card:hover { border-color: var(--accent-border); }
+  .inspo-bar { height: 4px; width: 42px; border-radius: 999px; }
+  .inspo-title { font-size: 13px; font-weight: 700; color: var(--text); }
+  .inspo-text { font-size: 11.5px; color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* Story shot cards */
+  .shot-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .shot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .shot-num {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .shot-num span.idx {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--accent-grad);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  /* Library grid */
+  .lib-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 12px;
+  }
+  .lib-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    content-visibility: auto;
+    contain-intrinsic-size: 280px;
+  }
+  .lib-thumb {
+    aspect-ratio: 16 / 10;
+    background: #07090f;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .lib-thumb img, .lib-thumb video, .lib-thumb canvas { width: 100%; height: 100%; object-fit: cover; }
+  .lib-body { padding: 11px 12px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .lib-prompt { font-size: 12.5px; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .lib-meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+  .lib-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 4px; }
+
+  /* Empty state */
+  .empty {
+    text-align: center;
+    padding: 36px 20px;
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-xl);
+  }
+  .empty-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .empty h3 { margin: 0 0 6px; font-size: 16px; }
+  .empty p { margin: 0 auto 14px; font-size: 13px; color: var(--text-2); max-width: 360px; }
+
+  /* Details / accordion */
+  details.acc {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 12px;
+    margin-top: 10px;
+  }
+  details.acc summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-2);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.acc summary::-webkit-details-marker { display: none; }
+  details.acc[open] summary { color: var(--text); margin-bottom: 10px; }
+
+  /* Split Echo Music floating dock */
+  .echo-dock-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(14px + var(--safe-bottom));
+    z-index: 45;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 0 14px;
+    pointer-events: none;
+  }
+  .dock-pill, .dock-orb {
+    pointer-events: auto;
+    background: var(--dock-bg);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-dock), var(--highlight);
+  }
+  .dock-pill {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px;
+    border-radius: 999px;
+    max-width: calc(100% - 66px);
+  }
+  .dock-btn {
+    position: relative;
+    height: 46px;
+    padding: 0 14px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-2);
+    white-space: nowrap;
+    transition: background var(--motion), color var(--motion);
+  }
+  .dock-btn.active {
+    background: var(--accent-grad);
+    color: #ffffff;
+  }
+  .dock-btn .nav-dot {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ok);
+    border: 1.5px solid var(--surface);
+  }
+  .dock-orb {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    flex-shrink: 0;
+    transition: border-color var(--motion), transform var(--motion);
+  }
+  .dock-orb:hover { border-color: var(--accent-border); }
+  @media (max-width: 440px) {
+    .dock-btn { padding: 0 11px; flex-direction: column; gap: 2px; font-size: 10px; min-width: 56px; }
+    .dock-orb { width: 52px; height: 52px; }
+  }
+
+  /* Settings Drawer (strictly opaque, zero backdrop-filter) */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(0, 0, 0, 0.62);
+    display: none;
+  }
+  .backdrop.open { display: block; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(410px, 94vw);
+    z-index: 65;
+    background: var(--drawer-bg);
+    border-left: 1px solid var(--border-strong);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .drawer.open { display: flex; }
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(14px + var(--safe-top)) 16px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 16px calc(28px + var(--safe-bottom));
+    -webkit-overflow-scrolling: touch;
+  }
+  .drawer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+
+  /* Swatches */
+  .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .swatch {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    padding: 2px;
+  }
+  .swatch.active { border-color: var(--text); }
+  .swatch span { display: block; width: 100%; height: 100%; border-radius: 50%; }
+
+  /* Key list */
+  .key-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    margin-top: 8px;
+  }
+  .key-info { min-width: 0; flex: 1; }
+  .key-label { font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .key-mask { font-size: 11px; color: var(--text-3); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  /* Modals */
+  .modal-wrap {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.72);
+  }
+  .modal-wrap.open { display: flex; }
+  .modal-panel {
+    width: min(560px, 100%);
+    max-height: 88dvh;
+    background: var(--modal-bg);
+    border: 1px solid var(--border-strong);
+    border-radius: 22px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .modal-body {
+    padding: 14px 16px;
+    overflow-y: auto;
+    flex: 1;
+  }
+  .modal-foot {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .picker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 8px;
+  }
+  .picker-tile {
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: var(--input-bg);
+    cursor: pointer;
+    position: relative;
+  }
+  .picker-tile:hover { border-color: var(--accent); }
+  .picker-tile img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Toast */
+  .toast-wrap {
+    position: fixed;
+    top: calc(64px + var(--safe-top));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 95;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: min(380px, calc(100vw - 28px));
+    pointer-events: none;
+  }
+  .toast {
+    background: var(--surface-elev);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: 13px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    text-align: center;
+    pointer-events: auto;
+  }
+  .toast.ok { border-color: rgba(16, 185, 129, 0.5); }
+  .toast.err { border-color: rgba(239, 68, 68, 0.55); }
+  .toast.warn { border-color: rgba(245, 158, 11, 0.55); }
+
+  .story-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .kv-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; padding: 5px 0; border-bottom: 1px solid var(--border); }
+  .kv-row:last-child { border-bottom: none; }
+  .kv-row span:first-child { color: var(--text-3); }
+  .kv-row span:last-child { font-weight: 600; text-align: right; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="top-bar-inner">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <defs>
+            <linearGradient id="rzPrism" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c4b5fd"/>
+              <stop offset="48%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#fb7185"/>
+            </linearGradient>
+          </defs>
+          <path d="M6.8 4.4C5.5 3.65 4 4.58 4 6.08V17.92C4 19.42 5.5 20.35 6.8 19.6L17.4 13.68C18.73 12.93 18.73 11.07 17.4 10.32L6.8 4.4Z" fill="url(#rzPrism)" stroke="rgba(255,255,255,0.55)" stroke-width="1"/>
+          <path d="M7.2 7.4L14.8 11.7L7.2 13.3V7.4Z" fill="rgba(255,255,255,0.28)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">ReelZ AI</div>
+        <div class="brand-sub">v1.0.0 &middot; Agnes Studio</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="status-pill" id="keyStatusBtn" aria-label="API Key Status">
+        <span class="dot" id="keyStatusDot"></span>
+        <span id="keyStatusText">Add API Key</span>
+      </button>
+      <button type="button" class="icon-btn" id="headerSettingsBtn" aria-label="Open Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Onboarding / Demo banner -->
+  <div class="banner hidden" id="setupBanner">
+    <div class="banner-text">
+      <div class="banner-title">Connect a free Agnes AI API key to start generating</div>
+      <div class="banner-desc">Keys stay on your device only. Or turn on Demo preview to test every flow first.</div>
+    </div>
+    <div class="banner-actions">
+      <button type="button" class="btn btn-sm btn-primary" id="bannerAddKeyBtn">Add Key</button>
+      <button type="button" class="btn btn-sm" id="bannerDemoBtn">Try Demo</button>
+    </div>
+  </div>
+
+  <!-- PAGE 1: VIDEO -->
+  <section class="page active" id="page-video" aria-label="Video Generator">
+    <div class="studio-grid split">
+      <div>
+        <div class="card">
+          <div class="seg" role="tablist" aria-label="Video Mode">
+            <button type="button" class="seg-btn active" data-vmode="text" role="tab" aria-selected="true">Text</button>
+            <button type="button" class="seg-btn" data-vmode="keyframe" role="tab" aria-selected="false">Keyframe</button>
+            <button type="button" class="seg-btn" data-vmode="reference" role="tab" aria-selected="false">Reference</button>
+          </div>
+
+          <div class="field">
+            <div class="section-label">
+              <span>Video Prompt</span>
+              <span style="display:inline-flex;gap:6px;">
+                <button type="button" class="btn btn-xs btn-soft" id="enhanceVideoBtn">&#10024; Enhance</button>
+                <button type="button" class="btn btn-xs" id="clearVideoBtn">Clear</button>
+              </span>
+            </div>
+            <textarea class="textarea" id="videoPrompt" placeholder="Describe subject, action, camera move, lighting, and sound..."></textarea>
+            <div class="chip-row" id="videoStyleChips">
+              <button type="button" class="chip" data-style="cinematic lighting, shallow depth of field, 35mm film grain">Cinematic</button>
+              <button type="button" class="chip" data-style="vibrant anime style, expressive motion, studio cel shading">Anime</button>
+              <button type="button" class="chip" data-style="clean commercial product lighting, smooth macro push-in">Commercial</button>
+              <button type="button" class="chip" data-style="sweeping aerial drone shot, golden hour atmosphere">Drone</button>
+              <button type="button" class="chip" data-style="neon cyberpunk rain reflections, moody night lighting">Cyberpunk</button>
+              <button type="button" class="chip" data-style="ultra-detailed macro closeup, soft bokeh, slow motion">Macro</button>
+            </div>
+          </div>
+
+          <!-- Keyframe inputs -->
+          <div class="field hidden" id="keyframePanel">
+            <div class="section-label"><span>First &amp; Last Frame (HTTPS URL)</span></div>
+            <div class="input-row" style="margin-bottom:8px;">
+              <input type="url" class="input" id="firstFrameUrl" placeholder="First frame https://... (optional if last set)">
+              <button type="button" class="btn btn-sm" id="pickFirstFrameBtn">Library</button>
+            </div>
+            <div class="input-row">
+              <input type="url" class="input" id="lastFrameUrl" placeholder="Last frame https://... (optional)">
+              <button type="button" class="btn btn-sm" id="pickLastFrameBtn">Library</button>
+            </div>
+            <div class="hint">Agnes Video 2.5 requires publicly reachable HTTPS URLs. Tip: generate or restyle a phone photo in the <strong>Image</strong> tab first, then tap <strong>Animate</strong> to fill its URL automatically.</div>
+          </div>
+
+          <!-- Reference inputs -->
+          <div class="field hidden" id="referencePanel">
+            <div class="section-label">
+              <span>Reference Images (<span id="refImgLimitLabel">max 5</span>)</span>
+              <span style="display:inline-flex;gap:6px;">
+                <button type="button" class="btn btn-xs" id="pickRefImgBtn">Library</button>
+                <button type="button" class="btn btn-xs btn-soft" id="addRefImgBtn">+ URL</button>
+              </span>
+            </div>
+            <div class="ref-list" id="videoRefImgList"></div>
+            <div class="section-label" style="margin-top:12px;">
+              <span>Reference Audio (max 3)</span>
+              <button type="button" class="btn btn-xs btn-soft" id="addRefAudBtn">+ Audio URL</button>
+            </div>
+            <div class="ref-list" id="videoRefAudList"></div>
+            <div class="hint">Tap a <code>&lt;Picture N&gt;</code> or <code>&lt;Audio N&gt;</code> tag to reference it inside your prompt. All URLs must be public HTTPS links.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-label"><span>Model</span></div>
+          <div class="model-grid" id="videoModelGrid">
+            <button type="button" class="model-card active" data-vmodel="agnes-video-2.5-flash">
+              <span class="model-name">Video 2.5 Flash <span class="badge free">Free trial</span></span>
+              <span class="model-meta">720P &middot; 4&ndash;12s &middot; up to 5 ref images</span>
+            </button>
+            <button type="button" class="model-card" data-vmodel="agnes-video-2.5">
+              <span class="model-name">Video 2.5 <span class="badge paid">Paid</span></span>
+              <span class="model-meta">720P&ndash;2K &middot; $0.025&ndash;$0.055/s</span>
+            </button>
+          </div>
+          <div class="hint warn hidden" id="paidVideoWarn">Paid model selected: billed directly on your Agnes AI account ($0.025/s at 720P, $0.040/s at 1080P/1K, $0.055/s at 2K; first 5 images free, $0.005 each after).</div>
+
+          <div class="field" style="margin-top:14px;">
+            <div class="section-label"><span>Duration</span><span id="videoDurLabel">5 seconds</span></div>
+            <div class="pill-grid" id="videoDurGrid">
+              <button type="button" class="pill-opt" data-sec="4">4s</button>
+              <button type="button" class="pill-opt active" data-sec="5">5s</button>
+              <button type="button" class="pill-opt" data-sec="6">6s</button>
+              <button type="button" class="pill-opt" data-sec="8">8s</button>
+              <button type="button" class="pill-opt" data-sec="10">10s</button>
+              <button type="button" class="pill-opt" data-sec="12">12s</button>
+            </div>
+          </div>
+
+          <div class="field" id="videoRatioField">
+            <div class="section-label"><span>Aspect Ratio</span><span id="videoPxLabel">1280&times;704</span></div>
+            <div class="pill-grid" id="videoRatioGrid">
+              <button type="button" class="pill-opt active" data-ratio="16:9">16:9<small>Wide</small></button>
+              <button type="button" class="pill-opt" data-ratio="3:4">3:4<small>Portrait</small></button>
+              <button type="button" class="pill-opt" data-ratio="9:16">9:16<small>Reel</small></button>
+              <button type="button" class="pill-opt" data-ratio="1:1">1:1<small>Square</small></button>
+              <button type="button" class="pill-opt" data-ratio="4:3">4:3<small>Classic</small></button>
+              <button type="button" class="pill-opt" data-ratio="21:9">21:9<small>Cinema</small></button>
+            </div>
+            <div class="hint warn hidden" id="ratio916Hint">Known upstream note on 2.5-series models: 9:16 can occasionally come back rotated; 3:4 and 16:9 are safest.</div>
+          </div>
+
+          <div class="field">
+            <div class="section-label"><span>Resolution</span></div>
+            <div class="pill-grid" id="videoSizeGrid">
+              <button type="button" class="pill-opt active" data-vsize="720P">720P</button>
+              <button type="button" class="pill-opt" data-vsize="1080P" disabled>1080P</button>
+              <button type="button" class="pill-opt" data-vsize="1K" disabled>1K</button>
+              <button type="button" class="pill-opt" data-vsize="2K" disabled>2K</button>
+            </div>
+          </div>
+
+          <details class="acc">
+            <summary>Advanced &amp; Busy-Queue Retry <span>&#9662;</span></summary>
+            <div class="grid-2">
+              <div class="field">
+                <div class="section-label"><span>Seed (optional)</span></div>
+                <input type="number" class="input" id="videoSeed" placeholder="Random">
+              </div>
+              <div class="field">
+                <div class="section-label"><span>Retry Interval</span></div>
+                <select class="select" id="retryIntervalSel">
+                  <option value="10">Every 10s</option>
+                  <option value="20" selected>Every 20s</option>
+                  <option value="30">Every 30s</option>
+                  <option value="60">Every 60s</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:8px;">
+              <div class="switch-row">
+                <span style="font-size:12.5px;font-weight:600;">Auto-retry full queue</span>
+                <button type="button" class="switch-btn" id="retryToggleBtn" role="switch" aria-checked="true" aria-label="Auto-retry busy queue"><span class="switch-knob"></span></button>
+              </div>
+              <div class="field">
+                <div class="section-label"><span>Max Wait Budget</span></div>
+                <select class="select" id="retryMaxMinSel">
+                  <option value="5">5 min</option>
+                  <option value="15" selected>15 min</option>
+                  <option value="30">30 min</option>
+                  <option value="60">60 min</option>
+                </select>
+              </div>
+            </div>
+          </details>
+
+          <div style="margin-top:14px;">
+            <button type="button" class="btn btn-primary btn-lg" id="generateVideoBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              Generate Video
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Live Queue</span>
+            <span class="badge" id="activeQueueCount">0 active</span>
+          </div>
+          <div id="videoQueueContainer">
+            <div class="card-sub">Submitted video clips appear here with live progress, preview, and one-tap MP4 save.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Starter Prompts</span>
+            <span class="card-sub">Tap to load</span>
+          </div>
+          <div class="inspo-grid" id="videoInspoGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2: IMAGE -->
+  <section class="page" id="page-image" aria-label="Image Generator">
+    <div class="studio-grid split">
+      <div>
+        <div class="card">
+          <div class="field">
+            <div class="section-label">
+              <span>Image Prompt</span>
+              <span style="display:inline-flex;gap:6px;">
+                <button type="button" class="btn btn-xs btn-soft" id="enhanceImageBtn">&#10024; Enhance</button>
+                <button type="button" class="btn btn-xs" id="clearImageBtn">Clear</button>
+              </span>
+            </div>
+            <textarea class="textarea" id="imagePrompt" placeholder="Describe an image to create, or upload a photo below to edit or restyle it..."></textarea>
+          </div>
+
+          <div class="field">
+            <div class="section-label">
+              <span>Reference Photos (optional)</span>
+              <span style="display:inline-flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-xs btn-soft" id="imgPickFileBtn">+ Phone Photo</button>
+                <button type="button" class="btn btn-xs" id="imgPickLibBtn">Library</button>
+                <button type="button" class="btn btn-xs" id="imgAddUrlBtn">+ URL</button>
+              </span>
+            </div>
+            <input type="file" id="imgFileInput" accept="image/*" multiple class="hidden">
+            <div class="thumb-strip" id="imgRefThumbs"></div>
+            <div class="hint hidden" id="imgRefUrlRow" style="margin-top:8px;">
+              <div class="input-row">
+                <input type="url" class="input" id="imgRefUrlInput" placeholder="https://example.com/photo.jpg">
+                <button type="button" class="btn btn-sm btn-primary" id="imgRefUrlSaveBtn">Add</button>
+              </div>
+            </div>
+            <div class="hint" id="imgRefNote">Phone photos work here (compressed safely on-device). Generated images return a public HTTPS URL you can animate straight into Video.</div>
+          </div>
+
+          <div class="field" style="margin-top:12px;">
+            <div class="section-label"><span>Model</span><span class="badge free">Free trial $0</span></div>
+            <div class="model-grid three" id="imageModelGrid">
+              <button type="button" class="model-card active" data-imodel="agnes-image-2.5-flash">
+                <span class="model-name">2.5 Flash</span>
+                <span class="model-meta">Latest &middot; Best detail</span>
+              </button>
+              <button type="button" class="model-card" data-imodel="agnes-image-2.1-flash">
+                <span class="model-name">2.1 Flash</span>
+                <span class="model-meta">High density</span>
+              </button>
+              <button type="button" class="model-card" data-imodel="agnes-image-2.0-flash">
+                <span class="model-name">2.0 Flash</span>
+                <span class="model-meta">Fast editing</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px;">
+            <div class="field">
+              <div class="section-label"><span>Size Tier</span></div>
+              <div class="pill-grid" id="imageSizeGrid">
+                <button type="button" class="pill-opt active" data-isize="1K">1K</button>
+                <button type="button" class="pill-opt" data-isize="2K">2K</button>
+                <button type="button" class="pill-opt" data-isize="3K">3K</button>
+                <button type="button" class="pill-opt" data-isize="4K">4K</button>
+              </div>
+            </div>
+            <div class="field">
+              <div class="section-label"><span>Aspect Ratio</span></div>
+              <select class="select" id="imageRatioSel">
+                <option value="1:1">1:1 Square</option>
+                <option value="16:9">16:9 Landscape</option>
+                <option value="9:16" selected>9:16 Vertical</option>
+                <option value="3:4">3:4 Portrait</option>
+                <option value="4:3">4:3 Classic</option>
+                <option value="2:3">2:3 Poster</option>
+                <option value="3:2">3:2 Photo</option>
+                <option value="21:9">21:9 Cinema</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <button type="button" class="btn btn-primary btn-lg" id="generateImageBtn">Generate Image</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Latest Image</span>
+            <span class="badge" id="imageStatusBadge">Ready</span>
+          </div>
+          <div id="imageResultContainer">
+            <div class="card-sub">Your generated or edited image appears here with Save and Animate to Video actions.</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Image Ideas</span>
+            <span class="card-sub">Tap to load</span>
+          </div>
+          <div class="inspo-grid" id="imageInspoGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3: STORY -->
+  <section class="page" id="page-story" aria-label="Multi-Scene Storyboard">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Multi-Shot Storyboard</span>
+        <span class="badge accent">Exports clips + .SRT</span>
+      </div>
+      <div class="seg" role="tablist" aria-label="Story Source Mode">
+        <button type="button" class="seg-btn active" data-smode="idea" role="tab" aria-selected="true">Idea &rarr; Story</button>
+        <button type="button" class="seg-btn" data-smode="script" role="tab" aria-selected="false">Script / Manuscript</button>
+      </div>
+      <div class="field">
+        <textarea class="textarea compact" id="storyInput" placeholder="Describe your story idea (e.g., A stray lantern floats through a monsoon night market in Chennai...)"></textarea>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <div class="section-label"><span>Scenes</span></div>
+          <select class="select" id="storyCountSel">
+            <option value="3">3 scenes</option>
+            <option value="4" selected>4 scenes</option>
+            <option value="5">5 scenes</option>
+            <option value="6">6 scenes</option>
+            <option value="8">8 scenes</option>
+            <option value="10">10 scenes</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="section-label"><span>Visual Style</span></div>
+          <select class="select" id="storyStyleSel">
+            <option value="Cinematic realism">Cinematic realism</option>
+            <option value="Anime film">Anime film</option>
+            <option value="Moody documentary">Moody documentary</option>
+            <option value="3D stylized animation">3D stylized animation</option>
+            <option value="Fantasy painting">Fantasy painting</option>
+            <option value="Cyberpunk neon">Cyberpunk neon</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:8px;">
+        <div class="field">
+          <div class="section-label"><span>Aspect Ratio</span></div>
+          <select class="select" id="storyRatioSel">
+            <option value="16:9">16:9 Wide</option>
+            <option value="3:4" selected>3:4 Portrait (safe)</option>
+            <option value="9:16">9:16 Reel</option>
+            <option value="1:1">1:1 Square</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="section-label"><span>Shot Duration</span></div>
+          <select class="select" id="storySecSel">
+            <option value="4">4s / shot</option>
+            <option value="5" selected>5s / shot</option>
+            <option value="6">6s / shot</option>
+            <option value="8">8s / shot</option>
+          </select>
+        </div>
+      </div>
+      <div class="switch-row" style="margin-top:4px;">
+        <div>
+          <div style="font-size:13px;font-weight:600;">Generate start frame per shot</div>
+          <div style="font-size:11.5px;color:var(--text-3);">Creates an AI image first and animates it as keyframe for stronger consistency</div>
+        </div>
+        <button type="button" class="switch-btn" id="storyChainToggle" role="switch" aria-checked="false" aria-label="Generate start frame per shot"><span class="switch-knob"></span></button>
+      </div>
+      <div class="story-bar">
+        <button type="button" class="btn btn-primary" id="buildStoryboardBtn">Generate Storyboard</button>
+        <button type="button" class="btn" id="addBlankShotBtn">+ Add Shot</button>
+        <button type="button" class="btn" id="newStoryBtn">New Story</button>
+      </div>
+      <div class="chip-row" id="savedStoriesStrip"></div>
+    </div>
+
+    <div class="card hidden" id="storyEditorCard">
+      <div class="card-header">
+        <div>
+          <div class="card-title" id="storyEditorTitle">Storyboard</div>
+          <div class="card-sub" id="storyEditorMeta">0 shots</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-primary" id="runAllShotsBtn">Generate All Clips</button>
+          <button type="button" class="btn btn-sm btn-danger hidden" id="stopBatchBtn">Stop</button>
+          <button type="button" class="btn btn-sm" id="exportSrtBtn">Export .SRT</button>
+          <button type="button" class="btn btn-sm" id="copyScriptBtn">Copy Script</button>
+        </div>
+      </div>
+      <div class="hint" style="margin-top:0;margin-bottom:12px;">Free Agnes keys allow roughly 1 video/min per key; batch runs pace automatically and save each finished clip so you can retry only failed shots. Save your clips and <code>.srt</code> file to assemble with voiceover in your preferred editor.</div>
+      <div id="storyShotsList"></div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: LIBRARY -->
+  <section class="page" id="page-library" aria-label="Saved Library">
+    <div class="card card-sm">
+      <div class="input-row" style="flex-wrap:wrap;">
+        <input type="search" class="input" id="libSearchInput" placeholder="Search prompts or models...">
+        <button type="button" class="btn btn-sm btn-danger" id="libClearBtn">Clear</button>
+      </div>
+      <div class="chip-row" id="libFilterChips">
+        <button type="button" class="chip active" data-lfilter="all">All</button>
+        <button type="button" class="chip" data-lfilter="video">Videos</button>
+        <button type="button" class="chip" data-lfilter="image">Images</button>
+        <button type="button" class="chip" data-lfilter="pending">Active / Failed</button>
+      </div>
+    </div>
+    <div id="libraryContainer"></div>
+    <div style="text-align:center;margin-top:12px;" class="hidden" id="libLoadMoreWrap">
+      <button type="button" class="btn" id="libLoadMoreBtn">Show more</button>
+    </div>
+  </section>
+</main>
+
+<!-- Split Floating Dock -->
+<nav class="echo-dock-wrap" aria-label="Main Navigation">
+  <div class="dock-pill">
+    <button type="button" class="dock-btn active" data-tab="video" aria-label="Video">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="15" height="16" rx="2.5"/><path d="m17 10 5-3v10l-5-3Z"/></svg>
+      <span>Video</span>
+      <span class="nav-dot hidden" id="dockVideoDot"></span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="image" aria-label="Image">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+      <span>Image</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="story" aria-label="Story">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="7" y1="3" x2="7" y2="21"/><line x1="17" y1="3" x2="17" y2="21"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+      <span>Story</span>
+    </button>
+    <button type="button" class="dock-btn" data-tab="library" aria-label="Library">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Library</span>
+    </button>
+  </div>
+  <button type="button" class="dock-orb" id="dockSettingsBtn" aria-label="API Keys and Settings">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+  </button>
+</nav>
+
+<!-- Settings & API Keys Drawer -->
+<div class="backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="settingsDrawer" aria-label="Settings and API Keys">
+  <div class="drawer-head">
+    <div>
+      <div style="font-size:16px;font-weight:700;">Settings &amp; API Keys</div>
+      <div style="font-size:11.5px;color:var(--text-3);" id="perfStatusLine">Balanced &middot; Ready</div>
+    </div>
+    <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close Settings">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-card">
+      <div class="section-label">
+        <span>Agnes AI API Keys</span>
+        <a href="https://platform.agnes-ai.com/" target="_blank" rel="noopener" class="ext-link" data-url="https://platform.agnes-ai.com/">Get free key &nearr;</a>
+      </div>
+      <div class="field">
+        <input type="password" class="input" id="newKeyInput" placeholder="Paste Agnes AI API key" autocomplete="off">
+      </div>
+      <div class="input-row">
+        <input type="text" class="input" id="newKeyLabel" placeholder="Label (optional, e.g. Key 1)">
+        <button type="button" class="btn btn-sm btn-primary" id="addKeyBtn">Add Key</button>
+      </div>
+      <div id="keyListContainer"></div>
+      <div class="hint">Keys are saved locally on your device only and sent only to your selected Agnes AI domain. Add multiple keys for automatic rotation on 429 rate limits.</div>
+    </div>
+
+    <div class="drawer-card">
+      <div class="switch-row" style="padding:0;">
+        <div>
+          <div style="font-size:13px;font-weight:700;">Demo Preview Mode</div>
+          <div style="font-size:11.5px;color:var(--text-3);">Simulate jobs &amp; storyboards without an API key</div>
+        </div>
+        <button type="button" class="switch-btn" id="demoModeToggle" role="switch" aria-checked="false" aria-label="Demo Preview Mode"><span class="switch-knob"></span></button>
+      </div>
+    </div>
+
+    <div class="drawer-card">
+      <div class="section-label"><span>API Endpoint &amp; Text Model</span></div>
+      <div class="field">
+        <select class="select" id="domainSel">
+          <option value="com">Global &mdash; apihub.agnes-ai.com</option>
+          <option value="cn">China &mdash; api.agnes-ai.cn</option>
+          <option value="cn_bak">Backup &mdash; apihub.agnes-ai.cn</option>
+        </select>
+      </div>
+      <div class="field">
+        <select class="select" id="textModelSel">
+          <option value="agnes-3.0-flash">agnes-3.0-flash (Free offer)</option>
+          <option value="agnes-2.5-flash">agnes-2.5-flash</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="drawer-card">
+      <div class="section-label"><span>Performance Tier</span></div>
+      <div class="pill-grid" id="perfTierGrid">
+        <button type="button" class="pill-opt" data-tier="auto">Auto</button>
+        <button type="button" class="pill-opt" data-tier="ultra">Ultra</button>
+        <button type="button" class="pill-opt active" data-tier="balanced">Balanced</button>
+        <button type="button" class="pill-opt" data-tier="lite">Lite</button>
+      </div>
+      <div class="switch-row" style="margin-top:8px;">
+        <div>
+          <div style="font-size:12.5px;font-weight:600;">Keep screen on while generating</div>
+          <div style="font-size:11px;color:var(--text-3);">Android only &middot; off saves battery</div>
+        </div>
+        <button type="button" class="switch-btn" id="keepScreenToggle" role="switch" aria-checked="false" aria-label="Keep screen on"><span class="switch-knob"></span></button>
+      </div>
+    </div>
+
+    <div class="drawer-card">
+      <div class="section-label"><span>Theme</span></div>
+      <div class="chip-row" id="themeChips" style="margin-top:0;margin-bottom:12px;">
+        <button type="button" class="chip active" data-theme-opt="liquid-glass">Liquid Glass</button>
+        <button type="button" class="chip" data-theme-opt="obsidian">Obsidian</button>
+        <button type="button" class="chip" data-theme-opt="midnight">Midnight</button>
+        <button type="button" class="chip" data-theme-opt="nord">Nord</button>
+        <button type="button" class="chip" data-theme-opt="light">Light</button>
+      </div>
+      <div class="section-label"><span>Accent</span></div>
+      <div class="swatch-row" id="accentSwatches">
+        <button type="button" class="swatch active" data-accent-opt="violet" aria-label="Violet"><span style="background:linear-gradient(135deg,#8b5cf6,#ec4899);"></span></button>
+        <button type="button" class="swatch" data-accent-opt="coral" aria-label="Coral"><span style="background:linear-gradient(135deg,#ed5564,#fb7185);"></span></button>
+        <button type="button" class="swatch" data-accent-opt="cyan" aria-label="Cyan"><span style="background:linear-gradient(135deg,#06b6d4,#3b82f6);"></span></button>
+        <button type="button" class="swatch" data-accent-opt="emerald" aria-label="Emerald"><span style="background:linear-gradient(135deg,#10b981,#14b8a6);"></span></button>
+        <button type="button" class="swatch" data-accent-opt="amber" aria-label="Amber"><span style="background:linear-gradient(135deg,#f59e0b,#f97316);"></span></button>
+      </div>
+    </div>
+
+    <div class="drawer-card">
+      <div class="section-label"><span>Need Full Stitching or TTS?</span></div>
+      <div style="font-size:12px;color:var(--text-2);margin-bottom:9px;">This standalone app generates images, clips, and storyboards directly on your phone. For automatic TTS narration, burned-in subtitles, or in-browser MP4 merging, use the official web studio or self-hosted repo:</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm ext-link" data-url="https://video.lichuanyang.top/studio">Official Web Studio &nearr;</button>
+        <button type="button" class="btn btn-sm ext-link" data-url="https://github.com/lcy362/agnes-video-generator">GitHub Repo &nearr;</button>
+      </div>
+    </div>
+
+    <div class="drawer-card">
+      <div class="section-label"><span>Backup &amp; Restore</span></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-2);margin-bottom:9px;cursor:pointer;">
+        <input type="checkbox" id="backupIncludeKeys"> Include API keys in exported file
+      </label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm" id="exportBackupBtn">Export JSON</button>
+        <button type="button" class="btn btn-sm" id="importBackupBtn">Import JSON</button>
+        <input type="file" id="importBackupInput" accept="application/json" class="hidden">
+      </div>
+    </div>
+
+    <div class="drawer-card">
+      <div class="section-label"><span>About &amp; Credits</span></div>
+      <div class="kv-row"><span>App</span><span>ReelZ AI v1.0.0</span></div>
+      <div class="kv-row"><span>Built By</span><span>Z I N D H A</span></div>
+      <div class="kv-row"><span>Used Model</span><span>Gemini Neon Ai</span></div>
+      <div class="kv-row"><span>How to Build</span><span>GitHub Workflow</span></div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:8px;">Inspired by lcy362/agnes-video-generator (MIT). Powered by Agnes AI's OpenAI-compatible API.</div>
+    </div>
+  </div>
+</aside>
+
+<!-- Library Image Picker Modal -->
+<div class="modal-wrap" id="pickerModal" role="dialog" aria-modal="true" aria-label="Pick Image from Library">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div style="font-weight:700;" id="pickerTitle">Pick Image from Library</div>
+      <button type="button" class="icon-btn" id="closePickerBtn" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="pickerBody"></div>
+  </div>
+</div>
+
+<!-- Media Preview Modal -->
+<div class="modal-wrap" id="previewModal" role="dialog" aria-modal="true" aria-label="Media Preview">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div style="font-weight:700;" id="previewTitle">Preview</div>
+      <button type="button" class="icon-btn" id="closePreviewBtn" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="previewBody"></div>
+    <div class="modal-foot" id="previewFoot"></div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-wrap" id="confirmModal" role="dialog" aria-modal="true" aria-label="Confirm Action">
+  <div class="modal-panel" style="max-width:380px;">
+    <div class="modal-head">
+      <div style="font-weight:700;" id="confirmTitle">Confirm</div>
+      <button type="button" class="icon-btn" id="closeConfirmBtn" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="confirmMessage" style="font-size:13.5px;color:var(--text-2);"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-sm" id="confirmCancelBtn">Cancel</button>
+      <button type="button" class="btn btn-sm btn-danger" id="confirmOkBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const DOMAINS = {
+    com: 'https://apihub.agnes-ai.com',
+    cn: 'https://api.agnes-ai.cn',
+    cn_bak: 'https://apihub.agnes-ai.cn'
+  };
+
+  const FLASH_DIMS = {
+    '21:9': '1680\u00d7720',
+    '16:9': '1280\u00d7704',
+    '4:3': '960\u00d7720',
+    '1:1': '720\u00d7720',
+    '3:4': '720\u00d7960',
+    '9:16': '720\u00d71280'
+  };
+
+  const PRO_DIMS = {
+    '720P': { '21:9': '1470\u00d7630', '16:9': '1280\u00d7720', '4:3': '1112\u00d7834', '1:1': '960\u00d7960', '3:4': '834\u00d71112', '9:16': '720\u00d71280' },
+    '1080P': { '21:9': '2206\u00d7946', '16:9': '1920\u00d71080', '4:3': '1664\u00d71248', '1:1': '1440\u00d71440', '3:4': '1248\u00d71664', '9:16': '1080\u00d71920' },
+    '1K': { '21:9': '1024\u00d71024', '16:9': '1024\u00d71024', '4:3': '1024\u00d71024', '1:1': '1024\u00d71024', '3:4': '1024\u00d71024', '9:16': '1024\u00d71024' },
+    '2K': { '21:9': '2940\u00d71260', '16:9': '2560\u00d71440', '4:3': '2224\u00d71668', '1:1': '1920\u00d71920', '3:4': '1668\u00d72224', '9:16': '1440\u00d72560' }
+  };
+
+  const VIDEO_INSPO = [
+    { title: 'Cold Corridor Dolly', ratio: '16:9', sec: '8', color: 'linear-gradient(90deg,#60a5fa,#8b5cf6)', prompt: 'Opens on an extreme facial close-up, then a smooth dolly-back to a head-and-shoulders frame in a cool grey corridor, natural film texture, subtle ambient hallway echo.' },
+    { title: 'Night Sakura Portrait', ratio: '3:4', sec: '6', color: 'linear-gradient(90deg,#f472b6,#fb7185)', prompt: 'A portrait under night cherry blossoms, soft pink petals drifting past warm glowing lanterns, gentle sideways camera glide, cinematic lighting.' },
+    { title: 'Moonlit Brass Band', ratio: '16:9', sec: '5', color: 'linear-gradient(90deg,#34d399,#06b6d4)', prompt: 'Three cats form a tiny brass band and march through a moonlit forest, smooth backward tracking shot, moonlight through leaves, soft footsteps and playful brass music.' }
+  ];
+
+  const IMAGE_INSPO = [
+    { title: 'Floating City Sunrise', ratio: '16:9', size: '2K', color: 'linear-gradient(90deg,#f59e0b,#ec4899)', prompt: 'A luminous floating city above a misty canyon at sunrise, waterfalls plunging into clouds, cinematic realism, rich architectural detail, warm golden lighting.' },
+    { title: 'Studio Headphones', ratio: '1:1', size: '2K', color: 'linear-gradient(90deg,#94a3b8,#6366f1)', prompt: 'Matte black wireless over-ear headphones on a dark slate pedestal, soft rim lighting, clean commercial product photography, razor-sharp detail.' },
+    { title: 'Monsoon Neon Alley', ratio: '9:16', size: '1K', color: 'linear-gradient(90deg,#06b6d4,#8b5cf6)', prompt: 'Rain-soaked futuristic city alley at night, vibrant violet and coral neon reflections on wet pavement, lone umbrella silhouette, atmospheric cinematic depth.' }
+  ];
+
+  const STORAGE = {
+    settings: 'reelzai_settings',
+    keys: 'reelzai_keys',
+    library: 'reelzai_library',
+    stories: 'reelzai_stories',
+    draft: 'reelzai_draft'
+  };
+
+  const DEFAULT_SETTINGS = {
+    domain: 'com',
+    textModel: 'agnes-3.0-flash',
+    theme: 'liquid-glass',
+    accent: 'violet',
+    perfTier: 'balanced',
+    perfAutoCap: null,
+    retryEnabled: true,
+    retryIntervalSec: 20,
+    retryMaxMin: 15,
+    demoMode: false,
+    keepScreenOn: false
+  };
+
+  let state = {
+    tab: 'video',
+    settings: { ...DEFAULT_SETTINGS },
+    keys: [],
+    library: [],
+    stories: [],
+    activeStoryId: null,
+    activeKeyIdx: 0,
+    vMode: 'text',
+    vModel: 'agnes-video-2.5-flash',
+    vSec: '5',
+    vRatio: '16:9',
+    vSize: '720P',
+    vRefImgs: [],
+    vRefAuds: [],
+    iModel: 'agnes-image-2.5-flash',
+    iSize: '1K',
+    iRefImgs: [],
+    sMode: 'idea',
+    libFilter: 'all',
+    libSearch: '',
+    libPage: 1,
+    latestImageId: null,
+    batchRunning: false,
+    batchAbort: false,
+    thermalStatus: 0
+  };
+
+  const activeJobs = new Map(); // jobId -> { timer, aborted, mode, retryStart, pollUrlFallback }
+  const nativeCallbacks = new Map();
+  let cbSeq = 1;
+  let pickerCallback = null;
+  let confirmCallback = null;
+  let libSearchTimer = null;
+  let clockTimer = null;
+  let isGeneratingImage = false;
+  let isBuildingStory = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  function safeGet(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed ?? fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function safeSet(key, val) {
+    try {
+      localStorage.setItem(key, JSON.stringify(val));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function uid(prefix) {
+    return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function isHttpsUrl(u) {
+    return typeof u === 'string' && /^https:\/\/[^\s]+$/i.test(u.trim());
+  }
+
+  function isSafeMediaSrc(u) {
+    if (typeof u !== 'string') return false;
+    const t = u.trim();
+    return /^https:\/\/[^\s]+$/i.test(t) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(t);
+  }
+
+  function toast(msg, kind) {
+    const wrap = $('toastWrap');
+    if (!wrap) return;
+    while (wrap.children.length >= 2 && wrap.firstElementChild) {
+      wrap.removeChild(wrap.firstElementChild);
+    }
+    const el = document.createElement('div');
+    el.className = 'toast' + (kind ? ' ' + kind : '');
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(() => {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 2600);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast('Copied to clipboard', 'ok')).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast('Copied to clipboard', 'ok');
+    } catch (_) {
+      toast('Could not copy automatically', 'err');
+    }
+  }
+
+  function openExternal(url) {
+    if (!isHttpsUrl(url)) return;
+    if (window.AndroidBridge && typeof window.AndroidBridge.openExternalUrl === 'function') {
+      try { window.AndroidBridge.openExternalUrl(url); return; } catch (_) {}
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  function saveSettings() {
+    safeSet(STORAGE.settings, state.settings);
+  }
+
+  function saveKeys() {
+    safeSet(STORAGE.keys, state.keys);
+    updateKeyStatusUI();
+  }
+
+  function saveLibrary() {
+    if (state.library.length > 120) state.library = state.library.slice(0, 120);
+    if (!safeSet(STORAGE.library, state.library)) {
+      // Strip inline dataUrlThumb from older items if localStorage quota is tight
+      const trimmed = state.library.map((it, idx) => idx < 10 ? it : { ...it, dataUrlThumb: null });
+      state.library = trimmed;
+      if (!safeSet(STORAGE.library, state.library)) {
+        state.library = state.library.slice(0, 40).map((it) => ({ ...it, dataUrlThumb: null }));
+        safeSet(STORAGE.library, state.library);
+      }
+    }
+  }
+
+  function saveStories() {
+    if (state.stories.length > 30) state.stories = state.stories.slice(0, 30);
+    safeSet(STORAGE.stories, state.stories);
+  }
+
+  function saveDraft() {
+    safeSet(STORAGE.draft, {
+      videoPrompt: $('videoPrompt').value,
+      imagePrompt: $('imagePrompt').value
+    });
+  }
+
+  function loadAll() {
+    state.settings = { ...DEFAULT_SETTINGS, ...safeGet(STORAGE.settings, {}) };
+    if (!DOMAINS[state.settings.domain]) state.settings.domain = 'com';
+    const keys = safeGet(STORAGE.keys, []);
+    state.keys = Array.isArray(keys) ? keys.filter((k) => k && typeof k.key === 'string' && k.key.trim()) : [];
+    const lib = safeGet(STORAGE.library, []);
+    state.library = Array.isArray(lib) ? lib.filter((it) => it && it.id && it.kind) : [];
+    // Mark any leftover in-flight jobs from a closed session as failed/interrupted so they can be resumed or polled
+    state.library.forEach((it) => {
+      if (it.status === 'queued' || it.status === 'in_progress' || it.status === 'retrying') {
+        it.status = 'failed';
+        it.error = it.videoId ? 'Session closed while generating. Tap Retry to check or re-run.' : 'Interrupted before submission.';
+      }
+    });
+    const stories = safeGet(STORAGE.stories, []);
+    state.stories = Array.isArray(stories) ? stories.filter((s) => s && s.id && Array.isArray(s.shots)) : [];
+    if (state.stories.length > 0) state.activeStoryId = state.stories[0].id;
+    const draft = safeGet(STORAGE.draft, {});
+    if (draft.videoPrompt) $('videoPrompt').value = draft.videoPrompt;
+    if (draft.imagePrompt) $('imagePrompt').value = draft.imagePrompt;
+  }
+
+  // ---- Performance & Theme ----
+  function resolveEffectiveTier() {
+    const rank = { lite: 0, balanced: 1, ultra: 2 };
+    let desired = state.settings.perfTier || 'balanced';
+    if (desired === 'auto') {
+      const cores = navigator.hardwareConcurrency || 4;
+      const ram = navigator.deviceMemory || 4;
+      if (cores <= 4 || ram <= 3) desired = 'lite';
+      else if (cores <= 6 || ram <= 4) desired = 'balanced';
+      else desired = 'ultra';
+    }
+    if (state.thermalStatus >= 3) return 'lite';
+    if (state.thermalStatus === 2 && rank[desired] > 1) return 'balanced';
+    if (state.settings.perfAutoCap && rank[desired] > rank[state.settings.perfAutoCap]) {
+      return state.settings.perfAutoCap;
+    }
+    return desired;
+  }
+
+  function applyThemeAndPerf() {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', state.settings.theme || 'liquid-glass');
+    root.setAttribute('data-accent', state.settings.accent || 'violet');
+    const eff = resolveEffectiveTier();
+    root.setAttribute('data-perf', eff);
+
+    const capHz = eff === 'lite' || state.thermalStatus >= 2;
+    if (window.AndroidBridge && typeof window.AndroidBridge.setPowerSaveRefreshCap === 'function') {
+      try { window.AndroidBridge.setPowerSaveRefreshCap(!!capHz); } catch (_) {}
+    }
+
+    const label = eff.charAt(0).toUpperCase() + eff.slice(1);
+    const suffix = state.thermalStatus >= 3 ? 'Warm \u00b7 Reduced motion' : state.thermalStatus === 2 ? 'Warm \u00b7 No blur' : state.settings.perfTier === 'auto' ? 'Auto-tuned' : 'Manual';
+    $('perfStatusLine').textContent = label + ' \u00b7 ' + suffix;
+
+    document.querySelectorAll('#perfTierGrid .pill-opt').forEach((b) => {
+      b.classList.toggle('active', b.dataset.tier === state.settings.perfTier);
+    });
+    document.querySelectorAll('#themeChips .chip').forEach((b) => {
+      b.classList.toggle('active', b.dataset.themeOpt === state.settings.theme);
+    });
+    document.querySelectorAll('#accentSwatches .swatch').forEach((b) => {
+      b.classList.toggle('active', b.dataset.accentOpt === state.settings.accent);
+    });
+    $('demoModeToggle').setAttribute('aria-checked', String(!!state.settings.demoMode));
+    $('keepScreenToggle').setAttribute('aria-checked', String(!!state.settings.keepScreenOn));
+    $('domainSel').value = state.settings.domain;
+    $('textModelSel').value = state.settings.textModel;
+  }
+
+  function runJankProbe() {
+    if (state.settings.perfTier !== 'auto' && state.settings.perfTier !== 'ultra') return;
+    if (document.hidden) return;
+    let frames = 0;
+    let slow = 0;
+    let last = performance.now();
+    function step(now) {
+      if (document.hidden) return;
+      const dt = now - last;
+      last = now;
+      if (frames > 0 && dt > 34) slow++;
+      frames++;
+      if (frames < 16) {
+        requestAnimationFrame(step);
+      } else if (slow >= 6) {
+        state.settings.perfAutoCap = slow >= 11 ? 'lite' : 'balanced';
+        applyThemeAndPerf();
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function updateKeepScreenOn() {
+    if (window.AndroidBridge && typeof window.AndroidBridge.setKeepScreenOn === 'function') {
+      const busy = activeJobs.size > 0 || isGeneratingImage || isBuildingStory || state.batchRunning;
+      try { window.AndroidBridge.setKeepScreenOn(!!(state.settings.keepScreenOn && busy)); } catch (_) {}
+    }
+  }
+
+  // ---- Native bridge hooks ----
+  window.onNativeHttpResult = function (cbId, resultJson) {
+    const entry = nativeCallbacks.get(cbId);
+    if (!entry) return;
+    nativeCallbacks.delete(cbId);
+    clearTimeout(entry.timer);
+    try {
+      entry.resolve(JSON.parse(resultJson));
+    } catch (e) {
+      entry.resolve({ ok: false, status: 0, body: '', error: 'Invalid native response' });
+    }
+  };
+
+  window.onNativeDownloadResult = function (ok, message) {
+    toast(message || (ok ? 'Saved to device' : 'Save failed'), ok ? 'ok' : 'err');
+  };
+
+  window.onNativeHardwareProfile = function (jsonStr) {
+    try {
+      const p = typeof jsonStr === 'string' ? JSON.parse(jsonStr) : jsonStr;
+      if (!p) return;
+      if (typeof p.thermalStatus === 'number') state.thermalStatus = p.thermalStatus;
+      if (p.isLowRam || p.batterySaver) {
+        state.settings.perfAutoCap = 'lite';
+      }
+      applyThemeAndPerf();
+    } catch (_) {}
+  };
+
+  window.onNativeThermalStatus = function (status) {
+    const prev = state.thermalStatus;
+    state.thermalStatus = Number(status) || 0;
+    applyThemeAndPerf();
+    if (state.thermalStatus >= 3 && prev < 3) {
+      toast('Phone warm \u00b7 switched to Lite mode', 'warn');
+    } else if (state.thermalStatus === 2 && prev < 2) {
+      toast('Phone warm \u00b7 blur disabled', 'warn');
+    }
+  };
+
+  window.onNativeLowMemory = function () {
+    closePreviewModal();
+    closePickerModal();
+    document.querySelectorAll('video').forEach((v) => {
+      try { v.pause(); } catch (_) {}
+    });
+  };
+
+  window.handleAndroidBack = function () {
+    if ($('confirmModal').classList.contains('open')) { closeConfirm(false); return true; }
+    if ($('previewModal').classList.contains('open')) { closePreviewModal(); return true; }
+    if ($('pickerModal').classList.contains('open')) { closePickerModal(); return true; }
+    if ($('settingsDrawer').classList.contains('open')) { closeDrawer(); return true; }
+    if (state.tab !== 'video') { switchTab('video'); return true; }
+    return false;
+  };
+
+  // ---- HTTP Client (AndroidBridge first, fetch fallback) ----
+  function getApiRoot() {
+    return DOMAINS[state.settings.domain] || DOMAINS.com;
+  }
+
+  function rawRequest(method, url, headers, bodyStr, timeoutMs) {
+    const ms = timeoutMs || 60000;
+    if (window.AndroidBridge && typeof window.AndroidBridge.requestHttp === 'function') {
+      return new Promise((resolve) => {
+        const cbId = 'cb_' + (cbSeq++);
+        const timer = setTimeout(() => {
+          nativeCallbacks.delete(cbId);
+          resolve({ ok: false, status: 0, body: '', error: 'Request timed out' });
+        }, ms + 2000);
+        nativeCallbacks.set(cbId, { resolve, timer });
+        try {
+          window.AndroidBridge.requestHttp(cbId, method, url, JSON.stringify(headers || {}), bodyStr || '');
+        } catch (e) {
+          clearTimeout(timer);
+          nativeCallbacks.delete(cbId);
+          resolve({ ok: false, status: 0, body: '', error: 'Bridge call failed' });
+        }
+      });
+    }
+    return new Promise((resolve) => {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = setTimeout(() => { if (ctrl) ctrl.abort(); }, ms);
+      fetch(url, {
+        method,
+        headers,
+        body: method === 'GET' ? undefined : bodyStr,
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(async (res) => {
+        clearTimeout(timer);
+        const txt = await res.text().catch(() => '');
+        resolve({ ok: res.ok, status: res.status, body: txt, error: '' });
+      }).catch((err) => {
+        clearTimeout(timer);
+        const msg = err && err.name === 'AbortError'
+          ? 'Request timed out'
+          : 'Network request blocked in browser preview. Run inside the installed Android APK or enable Demo preview.';
+        resolve({ ok: false, status: 0, body: '', error: msg });
+      });
+    });
+  }
+
+  function parseJsonSafe(txt) {
+    if (!txt) return null;
+    try { return JSON.parse(txt); } catch (_) { return null; }
+  }
+
+  function extractErrorMsg(res, data) {
+    if (res.error) return res.error;
+    if (data) {
+      if (typeof data.detail === 'string') return data.detail;
+      if (data.error && typeof data.error.message === 'string') return data.error.message;
+      if (typeof data.error === 'string') return data.error;
+      if (typeof data.message === 'string') return data.message;
+      if (data.code) return String(data.code);
+    }
+    return res.status ? ('HTTP ' + res.status) : 'Request failed';
+  }
+
+  function isQueueFull(res, data) {
+    if (res.status === 503) return true;
+    const code = String(data && (data.code || (data.error && data.error.code)) || '').toLowerCase();
+    const msg = String(data && (data.message || (data.error && data.error.message)) || '').toLowerCase();
+    return code === 'video_queue_full' || msg.includes('queue is full') || msg.includes('video_queue_full');
+  }
+
+  async function callAgnes(path, opts) {
+    const { method = 'POST', payload = null, timeoutMs = 60000, specificKey = null } = opts || {};
+    const url = getApiRoot() + path;
+    const bodyStr = payload ? JSON.stringify(payload) : '';
+    const keyPool = specificKey ? [{ key: specificKey, label: 'Selected key' }] : state.keys;
+    if (!keyPool.length) {
+      return { ok: false, status: 0, data: null, error: 'Add a free Agnes AI API key in Settings first.', queueFull: false };
+    }
+
+    const attempts = keyPool.length;
+    const startIdx = specificKey ? 0 : state.activeKeyIdx;
+    for (let i = 0; i < attempts; i++) {
+      const idx = specificKey ? 0 : (startIdx + i) % keyPool.length;
+      const kObj = keyPool[idx];
+      const headers = { 'Authorization': 'Bearer ' + kObj.key.trim() };
+      if (method !== 'GET') headers['Content-Type'] = 'application/json';
+      const res = await rawRequest(method, url, headers, bodyStr, timeoutMs);
+      const data = parseJsonSafe(res.body);
+
+      if (res.status === 429 && !specificKey && i + 1 < attempts) {
+        const nextIdx = (idx + 1) % keyPool.length;
+        state.activeKeyIdx = nextIdx;
+        toast((kObj.label || 'Key #' + (idx + 1)) + ' rate-limited \u00b7 rotated to ' + (keyPool[nextIdx].label || 'Key #' + (nextIdx + 1)), 'warn');
+        continue;
+      }
+
+      if (!specificKey && res.ok) state.activeKeyIdx = idx;
+      const qf = isQueueFull(res, data);
+      const envelopeErr = data && (data.error || (data.code && String(data.code) !== '0' && String(data.code).toLowerCase() !== 'ok' && data.data === null));
+      if (res.ok && !qf && !envelopeErr) {
+        return { ok: true, status: res.status, data, keyLabel: kObj.label || ('Key #' + (idx + 1)), keyUsed: kObj.key.trim(), queueFull: false };
+      }
+      return {
+        ok: false,
+        status: res.status,
+        data,
+        error: extractErrorMsg(res, data),
+        queueFull: qf,
+        keyLabel: kObj.label || ('Key #' + (idx + 1))
+      };
+    }
+    return { ok: false, status: 429, data: null, error: 'All API keys are rate-limited (429).', queueFull: false };
+  }
+
+  // ---- Demo Visual Synthesizer (clearly marked DEMO PREVIEW) ----
+  function makeDemoDataUrl(title, prompt, ratio, isVideo) {
+    const map = { '16:9': [480, 270], '9:16': [270, 480], '3:4': [320, 426], '4:3': [400, 300], '1:1': [360, 360], '21:9': [504, 216], '2:3': [300, 450], '3:2': [420, 280] };
+    const [w, h] = map[ratio] || [480, 270];
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    const palettes = [
+      ['#1e1b4b', '#6d28d9', '#ec4899'],
+      ['#082f49', '#0284c7', '#14b8a6'],
+      ['#1f122b', '#be123c', '#f59e0b'],
+      ['#0f172a', '#4f46e5', '#06b6d4']
+    ];
+    let hash = 0;
+    for (let i = 0; i < prompt.length; i++) hash = ((hash << 5) - hash + prompt.charCodeAt(i)) | 0;
+    const pal = palettes[Math.abs(hash) % palettes.length];
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, pal[0]);
+    g.addColorStop(0.55, pal[1]);
+    g.addColorStop(1, pal[2]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle luminous orb
+    const rg = ctx.createRadialGradient(w * 0.65, h * 0.35, 10, w * 0.65, h * 0.35, Math.max(w, h) * 0.45);
+    rg.addColorStop(0, 'rgba(255,255,255,0.28)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Center badge
+    ctx.fillStyle = 'rgba(8,10,16,0.52)';
+    const bw = Math.min(w - 32, 230), bh = isVideo ? 78 : 60;
+    const bx = (w - bw) / 2, by = (h - bh) / 2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 14);
+    else ctx.rect(bx, by, bw, bh);
+    ctx.fill();
+
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center';
+    ctx.font = '700 13px Inter, sans-serif';
+    ctx.fillText(isVideo ? 'SIMULATED VIDEO FRAME' : 'SIMULATED IMAGE', w / 2, by + 26);
+    ctx.fillStyle = 'rgba(255,255,255,0.78)';
+    ctx.font = '500 11px Inter, sans-serif';
+    ctx.fillText(title.slice(0, 30), w / 2, by + 46);
+    if (isVideo) {
+      ctx.font = '600 10px Inter, sans-serif';
+      ctx.fillStyle = '#c4b5fd';
+      ctx.fillText('Add Agnes AI key for real MP4s', w / 2, by + 64);
+    }
+
+    const out = c.toDataURL('image/jpeg', 0.8);
+    c.width = 0; c.height = 0;
+    return out;
+  }
+
+  // ---- Downloads ----
+  function downloadItem(item) {
+    if (!item) return;
+    if (item.isDemo) {
+      toast('Demo preview only \u00b7 add a free Agnes AI key to save real files', 'warn');
+      return;
+    }
+    const stamp = new Date(item.createdAt || Date.now()).toISOString().replace(/[:.]/g, '-').slice(0, 19);
+    if (item.kind === 'video') {
+      if (!isHttpsUrl(item.url)) { toast('No video URL available', 'err'); return; }
+      const fn = 'ReelZ_' + stamp + '.mp4';
+      if (window.AndroidBridge && typeof window.AndroidBridge.downloadMedia === 'function') {
+        try { window.AndroidBridge.downloadMedia(item.url, fn, 'video/mp4'); toast('Downloading MP4...', 'ok'); return; } catch (_) {}
+      }
+      triggerBrowserDownload(item.url, fn);
+    } else {
+      const fn = 'ReelZ_' + stamp + '.png';
+      if (item.url && item.url.startsWith('data:image/')) {
+        if (window.AndroidBridge && typeof window.AndroidBridge.saveDataUrl === 'function') {
+          try { window.AndroidBridge.saveDataUrl(item.url, fn, 'image/png'); toast('Saving image...', 'ok'); return; } catch (_) {}
+        }
+        triggerBrowserDownload(item.url, fn);
+      } else if (isHttpsUrl(item.url)) {
+        if (window.AndroidBridge && typeof window.AndroidBridge.downloadMedia === 'function') {
+          try { window.AndroidBridge.downloadMedia(item.url, fn, 'image/png'); toast('Downloading image...', 'ok'); return; } catch (_) {}
+        }
+        triggerBrowserDownload(item.url, fn);
+      } else {
+        toast('No image URL available', 'err');
+      }
+    }
+  }
+
+  function triggerBrowserDownload(href, filename) {
+    const a = document.createElement('a');
+    a.href = href;
+    a.download = filename;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  function saveTextDownload(filename, content, mime) {
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveTextFile === 'function') {
+      try { window.AndroidBridge.saveTextFile(filename, content, mime || 'text/plain'); return; } catch (_) {}
+    }
+    const blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    triggerBrowserDownload(url, filename);
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast('Saved ' + filename, 'ok');
+  }
+
+  // ---- Navigation ----
+  function switchTab(tab) {
+    state.tab = tab;
+    document.querySelectorAll('.page').forEach((p) => p.classList.toggle('active', p.id === 'page-' + tab));
+    document.querySelectorAll('.dock-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
+    if (tab === 'library') renderLibrary();
+    if (tab === 'story') renderStory();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function updateKeyStatusUI() {
+    const dot = $('keyStatusDot');
+    const txt = $('keyStatusText');
+    const banner = $('setupBanner');
+    dot.className = 'dot';
+    if (state.keys.length > 0 && !state.settings.demoMode) {
+      dot.classList.add('ok');
+      txt.textContent = state.keys.length === 1 ? '1 key' : (state.keys.length + ' keys');
+      banner.classList.add('hidden');
+    } else if (state.settings.demoMode) {
+      dot.classList.add('demo');
+      txt.textContent = 'Demo';
+      banner.classList.add('hidden');
+    } else {
+      txt.textContent = 'Add API Key';
+      banner.classList.remove('hidden');
+    }
+  }
+
+  function updateQueueClock() {
+    const hasActive = activeJobs.size > 0;
+    $('dockVideoDot').classList.toggle('hidden', !hasActive);
+    $('activeQueueCount').textContent = activeJobs.size + ' active';
+    updateKeepScreenOn();
+    if (hasActive && !document.hidden && !clockTimer) {
+      clockTimer = setInterval(() => {
+        if (document.hidden || activeJobs.size === 0) {
+          clearInterval(clockTimer); clockTimer = null; return;
+        }
+        renderVideoQueue();
+      }, 1000);
+    } else if ((!hasActive || document.hidden) && clockTimer) {
+      clearInterval(clockTimer); clockTimer = null;
+    }
+  }
+
+  // ---- Video Controls & Submission ----
+  function syncVideoControls() {
+    document.querySelectorAll('[data-vmode]').forEach((b) => {
+      const on = b.dataset.vmode === state.vMode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    $('keyframePanel').classList.toggle('hidden', state.vMode !== 'keyframe');
+    $('referencePanel').classList.toggle('hidden', state.vMode !== 'reference');
+    $('videoRatioField').classList.toggle('hidden', state.vMode === 'keyframe');
+
+    const isFlash = state.vModel === 'agnes-video-2.5-flash';
+    document.querySelectorAll('#videoModelGrid .model-card').forEach((b) => b.classList.toggle('active', b.dataset.vmodel === state.vModel));
+    $('paidVideoWarn').classList.toggle('hidden', isFlash);
+    $('refImgLimitLabel').textContent = isFlash ? 'max 5' : 'max 8';
+    if (isFlash && state.vRefImgs.length > 5) {
+      state.vRefImgs = state.vRefImgs.slice(0, 5);
+      renderVideoRefs();
+    }
+    if (isFlash && state.vSize !== '720P') state.vSize = '720P';
+    document.querySelectorAll('#videoSizeGrid .pill-opt').forEach((b) => {
+      const dis = isFlash && b.dataset.vsize !== '720P';
+      b.disabled = dis;
+      b.classList.toggle('active', b.dataset.vsize === state.vSize);
+    });
+
+    document.querySelectorAll('#videoDurGrid .pill-opt').forEach((b) => b.classList.toggle('active', b.dataset.sec === state.vSec));
+    $('videoDurLabel').textContent = state.vSec + ' seconds';
+
+    document.querySelectorAll('#videoRatioGrid .pill-opt').forEach((b) => b.classList.toggle('active', b.dataset.ratio === state.vRatio));
+    $('ratio916Hint').classList.toggle('hidden', state.vRatio !== '9:16');
+    const dims = isFlash ? FLASH_DIMS[state.vRatio] : (PRO_DIMS[state.vSize] && PRO_DIMS[state.vSize][state.vRatio]);
+    $('videoPxLabel').textContent = dims || '';
+
+    $('retryToggleBtn').setAttribute('aria-checked', String(!!state.settings.retryEnabled));
+    $('retryIntervalSel').value = String(state.settings.retryIntervalSec);
+    $('retryMaxMinSel').value = String(state.settings.retryMaxMin);
+  }
+
+  function renderVideoRefs() {
+    const imgBox = $('videoRefImgList');
+    imgBox.innerHTML = state.vRefImgs.map((u, i) => `
+      <div class="input-row">
+        <button type="button" class="btn btn-xs btn-soft" data-insert-tag="&lt;Picture ${i + 1}&gt;" title="Insert into prompt">&lt;Pic ${i + 1}&gt;</button>
+        <input type="url" class="input" data-rimg-idx="${i}" value="${esc(u)}" placeholder="https://example.com/ref${i + 1}.png">
+        <button type="button" class="icon-btn" data-rm-rimg="${i}" aria-label="Remove image">&times;</button>
+      </div>
+    `).join('');
+
+    const audBox = $('videoRefAudList');
+    audBox.innerHTML = state.vRefAuds.map((u, i) => `
+      <div class="input-row">
+        <button type="button" class="btn btn-xs btn-soft" data-insert-tag="&lt;Audio ${i + 1}&gt;" title="Insert into prompt">&lt;Aud ${i + 1}&gt;</button>
+        <input type="url" class="input" data-raud-idx="${i}" value="${esc(u)}" placeholder="https://example.com/audio${i + 1}.mp3">
+        <button type="button" class="icon-btn" data-rm-raud="${i}" aria-label="Remove audio">&times;</button>
+      </div>
+    `).join('');
+  }
+
+  function buildVideoPayload(params) {
+    const isFlash = params.model === 'agnes-video-2.5-flash';
+    const body = {
+      model: params.model,
+      prompt: params.prompt.trim(),
+      mode: params.mode,
+      seconds: String(params.seconds || '5'),
+      size: isFlash ? '720P' : (params.size || '720P'),
+      n: 1
+    };
+    if (params.mode !== 'keyframe' && params.aspectRatio) {
+      body.aspect_ratio = params.aspectRatio;
+    }
+    if (params.seed !== '' && params.seed != null && Number.isInteger(Number(params.seed))) {
+      body.seed = Number(params.seed);
+    }
+    if (params.mode === 'keyframe') {
+      if (params.firstFrame) body.first_frame = params.firstFrame.trim();
+      if (params.lastFrame) body.last_frame = params.lastFrame.trim();
+    } else if (params.mode === 'reference') {
+      const imgs = (params.images || []).map((s) => s.trim()).filter(Boolean);
+      const auds = (params.audios || []).map((s) => s.trim()).filter(Boolean);
+      if (imgs.length) body.images = imgs.slice(0, isFlash ? 5 : 8);
+      if (auds.length) body.audios = auds.slice(0, 3);
+    }
+    return body;
+  }
+
+  function validateVideoParams(p) {
+    if (!p.prompt || !p.prompt.trim()) return 'Enter a video prompt first.';
+    const sec = Number(p.seconds);
+    if (!Number.isFinite(sec) || sec < 4 || sec > 12) return 'Duration must be between 4 and 12 seconds.';
+    if (p.mode === 'keyframe') {
+      if (!p.firstFrame && !p.lastFrame) return 'Add at least a first frame or last frame URL.';
+      if (p.firstFrame && !isHttpsUrl(p.firstFrame)) return 'First frame must be a public https:// URL.';
+      if (p.lastFrame && !isHttpsUrl(p.lastFrame)) return 'Last frame must be a public https:// URL.';
+    } else if (p.mode === 'reference') {
+      const imgs = (p.images || []).filter((s) => s.trim());
+      const auds = (p.audios || []).filter((s) => s.trim());
+      if (!imgs.length && !auds.length) return 'Add at least one reference image or audio URL.';
+      const maxImgs = p.model === 'agnes-video-2.5-flash' ? 5 : 8;
+      if (imgs.length > maxImgs) return 'Too many reference images (max ' + maxImgs + ').';
+      if (auds.length > 3) return 'Maximum 3 reference audio URLs allowed.';
+      if (imgs.some((u) => !isHttpsUrl(u))) return 'Every reference image must be a public https:// URL.';
+      if (auds.some((u) => !isHttpsUrl(u))) return 'Every reference audio must be a public https:// URL.';
+    }
+    return null;
+  }
+
+  function startVideoJob(params, onDone) {
+    const err = validateVideoParams(params);
+    if (err) { toast(err, 'err'); if (onDone) onDone(null); return null; }
+    if (!state.settings.demoMode && state.keys.length === 0) {
+      toast('Add an API key in Settings or enable Demo preview', 'warn');
+      openDrawer();
+      if (onDone) onDone(null);
+      return null;
+    }
+
+    const item = {
+      id: uid('vid'),
+      kind: 'video',
+      status: 'queued',
+      model: params.model,
+      mode: params.mode,
+      prompt: params.prompt.trim(),
+      aspectRatio: params.aspectRatio || '16:9',
+      size: params.model === 'agnes-video-2.5-flash' ? '720P' : (params.size || '720P'),
+      seconds: String(params.seconds || '5'),
+      seed: params.seed || '',
+      firstFrame: params.firstFrame || '',
+      lastFrame: params.lastFrame || '',
+      images: params.images || [],
+      audios: params.audios || [],
+      videoId: null,
+      progress: 0,
+      url: null,
+      dataUrlThumb: null,
+      error: null,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      nextRetryAt: null,
+      isDemo: !!state.settings.demoMode,
+      keyLabel: ''
+    };
+    state.library.unshift(item);
+    saveLibrary();
+
+    const ctrl = { timer: null, aborted: false, retryStart: Date.now(), useFallbackPoll: false, onDone, keyUsed: null };
+    activeJobs.set(item.id, ctrl);
+    renderVideoQueue();
+    updateQueueClock();
+
+    if (item.isDemo) {
+      runDemoVideo(item, ctrl);
+    } else {
+      submitVideoJob(item, ctrl);
+    }
+    return item;
+  }
+
+  function runDemoVideo(item, ctrl) {
+    item.status = 'in_progress';
+    item.progress = 18;
+    renderVideoQueue();
+    const t1 = setTimeout(() => {
+      if (ctrl.aborted) return;
+      item.progress = 62;
+      item.updatedAt = Date.now();
+      renderVideoQueue();
+    }, 1100);
+    const t2 = setTimeout(() => {
+      if (ctrl.aborted) return;
+      item.progress = 100;
+      item.status = 'completed';
+      item.dataUrlThumb = makeDemoDataUrl(item.seconds + 's \u00b7 ' + item.aspectRatio + ' \u00b7 ' + item.size, item.prompt, item.aspectRatio, true);
+      item.updatedAt = Date.now();
+      finishJob(item, ctrl);
+    }, 2600);
+    ctrl.timer = { clear: () => { clearTimeout(t1); clearTimeout(t2); } };
+  }
+
+  async function submitVideoJob(item, ctrl) {
+    if (ctrl.aborted) return;
+    item.status = 'queued';
+    item.error = null;
+    item.nextRetryAt = null;
+    item.updatedAt = Date.now();
+    renderVideoQueue();
+
+    const payload = buildVideoPayload(item);
+    const res = await callAgnes('/v1/videos', { method: 'POST', payload, timeoutMs: 60000 });
+    if (ctrl.aborted) return;
+
+    if (res.ok && res.data) {
+      const vid = res.data.video_id || res.data.id || res.data.task_id || (res.data.data && (res.data.data.video_id || res.data.data.id));
+      if (!vid) {
+        item.status = 'failed';
+        item.error = 'API did not return a video_id.';
+        finishJob(item, ctrl);
+        return;
+      }
+      item.videoId = String(vid);
+      item.keyLabel = res.keyLabel || '';
+      ctrl.keyUsed = res.keyUsed || null;
+      item.status = 'in_progress';
+      item.progress = Number(res.data.progress || 5);
+      item.updatedAt = Date.now();
+      saveLibrary();
+      renderVideoQueue();
+      schedulePoll(item, ctrl, 2500);
+      return;
+    }
+
+    if (res.queueFull && state.settings.retryEnabled) {
+      const elapsed = Date.now() - ctrl.retryStart;
+      const budget = (Number(state.settings.retryMaxMin) || 15) * 60000;
+      if (elapsed < budget) {
+        const waitMs = (Number(state.settings.retryIntervalSec) || 20) * 1000;
+        item.status = 'retrying';
+        item.error = 'Free queue is busy (video_queue_full).';
+        item.nextRetryAt = Date.now() + waitMs;
+        item.updatedAt = Date.now();
+        saveLibrary();
+        renderVideoQueue();
+        const tid = setTimeout(() => submitVideoJob(item, ctrl), waitMs);
+        ctrl.timer = { clear: () => clearTimeout(tid) };
+        return;
+      }
+    }
+
+    item.status = 'failed';
+    item.error = res.error || 'Video submission failed.';
+    finishJob(item, ctrl);
+  }
+
+  function schedulePoll(item, ctrl, delayMs) {
+    if (ctrl.aborted) return;
+    const actual = document.hidden ? Math.max(delayMs, 9000) : delayMs;
+    const tid = setTimeout(() => pollVideoJob(item, ctrl), actual);
+    ctrl.timer = { clear: () => clearTimeout(tid) };
+  }
+
+  async function pollVideoJob(item, ctrl) {
+    if (ctrl.aborted || !item.videoId) return;
+    const path = ctrl.useFallbackPoll
+      ? ('/v1/videos/' + encodeURIComponent(item.videoId))
+      : ('/agnesapi?video_id=' + encodeURIComponent(item.videoId) + '&model_name=' + encodeURIComponent(item.model));
+
+    const res = await callAgnes(path, { method: 'GET', timeoutMs: 30000, specificKey: ctrl.keyUsed });
+    if (ctrl.aborted) return;
+
+    if (res.status === 404 && !ctrl.useFallbackPoll) {
+      ctrl.useFallbackPoll = true;
+      schedulePoll(item, ctrl, 1200);
+      return;
+    }
+
+    if (!res.ok) {
+      if (res.status === 429 || res.status >= 500 || res.status === 0) {
+        schedulePoll(item, ctrl, 6000);
+        return;
+      }
+      item.status = 'failed';
+      item.error = res.error || 'Polling failed.';
+      finishJob(item, ctrl);
+      return;
+    }
+
+    const d = res.data || {};
+    const status = String(d.status || (d.data && d.data.status) || '').toLowerCase();
+    const prog = Number(d.progress != null ? d.progress : (d.data && d.data.progress != null ? d.data.progress : item.progress));
+    if (Number.isFinite(prog)) item.progress = Math.max(item.progress, Math.min(100, Math.round(prog)));
+    item.updatedAt = Date.now();
+
+    if (status === 'completed' || status === 'succeeded' || status === 'success' || status === 'done') {
+      const outUrl = d.url || (d.metadata && d.metadata.url) || (d.data && (d.data.url || (d.data.metadata && d.data.metadata.url)));
+      if (isHttpsUrl(outUrl)) {
+        item.url = outUrl;
+        item.status = 'completed';
+        item.progress = 100;
+        toast('Video ready!', 'ok');
+      } else {
+        item.status = 'failed';
+        item.error = 'Task completed without a valid video URL.';
+      }
+      finishJob(item, ctrl);
+      return;
+    }
+
+    if (status === 'failed' || status === 'error' || status === 'cancelled' || status === 'canceled') {
+      item.status = 'failed';
+      item.error = (d.error && d.error.message) || (typeof d.error === 'string' ? d.error : '') || 'Video generation failed.';
+      finishJob(item, ctrl);
+      return;
+    }
+
+    if (Date.now() - item.createdAt > 45 * 60000) {
+      item.status = 'failed';
+      item.error = 'Timed out waiting for video. Tap Retry to check status.';
+      finishJob(item, ctrl);
+      return;
+    }
+
+    renderVideoQueue();
+    schedulePoll(item, ctrl, 3000);
+  }
+
+  function cancelJob(id) {
+    const ctrl = activeJobs.get(id);
+    if (ctrl) {
+      ctrl.aborted = true;
+      if (ctrl.timer && ctrl.timer.clear) ctrl.timer.clear();
+      activeJobs.delete(id);
+    }
+    const item = state.library.find((x) => x.id === id);
+    if (item && (item.status === 'queued' || item.status === 'in_progress' || item.status === 'retrying')) {
+      item.status = 'failed';
+      item.error = 'Cancelled by user.';
+      item.nextRetryAt = null;
+      saveLibrary();
+    }
+    renderVideoQueue();
+    if (state.tab === 'library') renderLibrary();
+    updateQueueClock();
+    if (ctrl && ctrl.onDone) ctrl.onDone(item || null);
+  }
+
+  function finishJob(item, ctrl) {
+    if (ctrl.timer && ctrl.timer.clear) ctrl.timer.clear();
+    activeJobs.delete(item.id);
+    item.nextRetryAt = null;
+    saveLibrary();
+    renderVideoQueue();
+    if (state.tab === 'library') renderLibrary();
+    updateQueueClock();
+    if (ctrl.onDone) ctrl.onDone(item);
+  }
+
+  function retryVideoItem(item) {
+    if (!item || activeJobs.has(item.id)) return;
+    if (item.videoId && !item.isDemo) {
+      const ctrl = { timer: null, aborted: false, retryStart: Date.now(), useFallbackPoll: false, onDone: null, keyUsed: null };
+      item.status = 'in_progress';
+      item.error = null;
+      item.updatedAt = Date.now();
+      activeJobs.set(item.id, ctrl);
+      renderVideoQueue();
+      updateQueueClock();
+      pollVideoJob(item, ctrl);
+      return;
+    }
+    startVideoJob({
+      model: item.model,
+      mode: item.mode,
+      prompt: item.prompt,
+      aspectRatio: item.aspectRatio,
+      size: item.size,
+      seconds: item.seconds,
+      seed: item.seed,
+      firstFrame: item.firstFrame,
+      lastFrame: item.lastFrame,
+      images: item.images,
+      audios: item.audios
+    });
+  }
+
+  function renderVideoQueue() {
+    const box = $('videoQueueContainer');
+    const recent = state.library.filter((x) => x.kind === 'video').slice(0, 4);
+    if (!recent.length) {
+      box.innerHTML = '<div class="card-sub">Submitted video clips appear here with live progress, preview, and one-tap MP4 save.</div>';
+      return;
+    }
+    box.innerHTML = recent.map((it) => {
+      const elapsed = Math.max(0, Math.floor(((it.status === 'completed' || it.status === 'failed' ? it.updatedAt : Date.now()) - it.createdAt) / 1000));
+      let badgeCls = 'badge';
+      let label = it.status;
+      if (it.status === 'completed') { badgeCls += ' free'; label = it.isDemo ? 'Demo Ready' : 'Completed'; }
+      else if (it.status === 'failed') { badgeCls += ' err'; label = 'Failed'; }
+      else if (it.status === 'retrying') {
+        badgeCls += ' paid';
+        const left = it.nextRetryAt ? Math.max(0, Math.ceil((it.nextRetryAt - Date.now()) / 1000)) : 0;
+        label = 'Retry in ' + left + 's';
+      } else { badgeCls += ' accent'; label = it.status === 'in_progress' ? (it.progress + '%') : 'Queued'; }
+
+      const busy = activeJobs.has(it.id);
+      let mediaHtml = '';
+      if (it.status === 'completed') {
+        if (it.isDemo && it.dataUrlThumb) {
+          mediaHtml = `<div class="media-box"><span class="demo-ribbon">DEMO PREVIEW</span><img src="${esc(it.dataUrlThumb)}" alt="Simulated video preview"></div>`;
+        } else if (isHttpsUrl(it.url)) {
+          mediaHtml = `<div class="media-box"><video controls playsinline preload="metadata" src="${esc(it.url)}"></video></div>`;
+        }
+      }
+      return `
+        <div class="job-card" data-job-id="${esc(it.id)}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span class="${badgeCls}">${esc(label)}</span>
+            <span style="font-size:11px;color:var(--text-3);">${esc(it.seconds)}s &middot; ${esc(it.aspectRatio)} &middot; ${elapsed}s</span>
+          </div>
+          <div style="font-size:12.5px;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(it.prompt)}</div>
+          ${busy ? `<div class="prog-track"><div class="prog-fill" style="width:${Math.max(6, it.progress)}%;"></div></div>` : ''}
+          ${it.error ? `<div style="font-size:11.5px;color:var(--err);margin-top:5px;">${esc(it.error)}</div>` : ''}
+          ${mediaHtml}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+            ${busy ? `<button type="button" class="btn btn-xs btn-danger" data-cancel-job="${esc(it.id)}">Cancel</button>` : ''}
+            ${it.status === 'completed' ? `<button type="button" class="btn btn-xs btn-primary" data-dl-item="${esc(it.id)}">Save MP4</button>` : ''}
+            ${it.status === 'completed' && isHttpsUrl(it.url) ? `<button type="button" class="btn btn-xs" data-copy-url="${esc(it.url)}">Copy URL</button>` : ''}
+            ${it.status === 'failed' ? `<button type="button" class="btn btn-xs btn-soft" data-retry-item="${esc(it.id)}">Retry</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ---- Image Controls & Generation ----
+  function syncImageControls() {
+    document.querySelectorAll('#imageModelGrid .model-card').forEach((b) => b.classList.toggle('active', b.dataset.imodel === state.iModel));
+    document.querySelectorAll('#imageSizeGrid .pill-opt').forEach((b) => b.classList.toggle('active', b.dataset.isize === state.iSize));
+  }
+
+  function renderImageRefs() {
+    const box = $('imgRefThumbs');
+    box.innerHTML = state.iRefImgs.map((r, i) => `
+      <div class="thumb-item">
+        <img src="${esc(r.src)}" alt="Reference ${i + 1}">
+        <button type="button" class="thumb-rm" data-rm-iref="${i}" aria-label="Remove">&times;</button>
+      </div>
+    `).join('');
+  }
+
+  function compressImageFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || file.size > 20 * 1024 * 1024) {
+        reject(new Error('Image exceeds 20 MB limit.'));
+        return;
+      }
+      const objUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxDim = 1280;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > maxDim || h > maxDim) {
+            const scale = maxDim / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = c.toDataURL('image/jpeg', 0.82);
+          c.width = 0; c.height = 0;
+          URL.revokeObjectURL(objUrl);
+          resolve(dataUrl);
+        } catch (e) {
+          URL.revokeObjectURL(objUrl);
+          reject(new Error('Failed to process image.'));
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        reject(new Error('Could not read image file.'));
+      };
+      img.src = objUrl;
+    });
+  }
+
+  async function generateImage(override) {
+    if (isGeneratingImage) return null;
+    const prompt = (override ? override.prompt : $('imagePrompt').value).trim();
+    if (!prompt) { toast('Enter an image prompt first.', 'err'); return null; }
+    if (!state.settings.demoMode && state.keys.length === 0) {
+      toast('Add an API key in Settings or enable Demo preview', 'warn');
+      openDrawer();
+      return null;
+    }
+
+    const model = override ? (override.model || state.iModel) : state.iModel;
+    const size = override ? (override.size || '1K') : state.iSize;
+    const ratio = override ? (override.ratio || '16:9') : $('imageRatioSel').value;
+    const refs = override ? (override.refs || []) : state.iRefImgs.map((r) => r.src);
+
+    isGeneratingImage = true;
+    $('generateImageBtn').disabled = true;
+    $('generateImageBtn').textContent = 'Generating...';
+    $('imageStatusBadge').textContent = 'Running';
+    $('imageStatusBadge').className = 'badge accent';
+    updateKeepScreenOn();
+
+    let outUrl = null;
+    let errMsg = null;
+
+    if (state.settings.demoMode) {
+      await new Promise((r) => setTimeout(r, 1200));
+      outUrl = makeDemoDataUrl(size + ' \u00b7 ' + ratio, prompt, ratio, false);
+    } else {
+      const payload = {
+        model,
+        prompt,
+        size,
+        ratio,
+        extra_body: { response_format: 'url' }
+      };
+      if (refs.length) payload.extra_body.image = refs;
+      const res = await callAgnes('/v1/images/generations', { method: 'POST', payload, timeoutMs: 180000 });
+      if (res.ok && res.data && Array.isArray(res.data.data) && res.data.data[0]) {
+        const first = res.data.data[0];
+        if (isHttpsUrl(first.url)) outUrl = first.url;
+        else if (typeof first.b64_json === 'string' && first.b64_json) outUrl = 'data:image/png;base64,' + first.b64_json;
+        else errMsg = 'No image URL or data returned.';
+      } else {
+        errMsg = res.error || 'Image generation failed.';
+      }
+    }
+
+    isGeneratingImage = false;
+    $('generateImageBtn').disabled = false;
+    $('generateImageBtn').textContent = 'Generate Image';
+    updateKeepScreenOn();
+
+    const item = {
+      id: uid('img'),
+      kind: 'image',
+      status: outUrl ? 'completed' : 'failed',
+      model,
+      mode: refs.length ? 'edit' : 'text',
+      prompt,
+      aspectRatio: ratio,
+      size,
+      url: outUrl,
+      error: errMsg,
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      isDemo: !!state.settings.demoMode
+    };
+    state.library.unshift(item);
+    state.latestImageId = item.id;
+    saveLibrary();
+    renderLatestImage();
+    if (state.tab === 'library') renderLibrary();
+
+    if (outUrl) toast('Image ready!', 'ok');
+    else toast(errMsg, 'err');
+    return item;
+  }
+
+  function renderLatestImage() {
+    const box = $('imageResultContainer');
+    const it = state.library.find((x) => x.id === state.latestImageId) || state.library.find((x) => x.kind === 'image');
+    if (!it) {
+      $('imageStatusBadge').textContent = 'Ready';
+      $('imageStatusBadge').className = 'badge';
+      box.innerHTML = '<div class="card-sub">Your generated or edited image appears here with Save and Animate to Video actions.</div>';
+      return;
+    }
+    if (it.status === 'failed') {
+      $('imageStatusBadge').textContent = 'Failed';
+      $('imageStatusBadge').className = 'badge err';
+      box.innerHTML = `<div style="font-size:12.5px;color:var(--err);">${esc(it.error || 'Generation failed')}</div>`;
+      return;
+    }
+    $('imageStatusBadge').textContent = it.isDemo ? 'Demo' : (it.size + ' \u00b7 ' + it.aspectRatio);
+    $('imageStatusBadge').className = 'badge free';
+    const canAnimate = isHttpsUrl(it.url);
+    box.innerHTML = `
+      <div class="media-box">
+        ${it.isDemo ? '<span class="demo-ribbon">DEMO PREVIEW</span>' : ''}
+        <img src="${esc(it.url)}" alt="${esc(it.prompt)}">
+      </div>
+      <div style="font-size:12px;color:var(--text-2);margin-bottom:8px;">${esc(it.prompt)}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-primary" data-dl-item="${esc(it.id)}">Save Image</button>
+        ${canAnimate ? `<button type="button" class="btn btn-sm btn-soft" data-send-video="${esc(it.id)}" data-slot="first">Animate &rarr; First Frame</button>` : ''}
+        ${canAnimate ? `<button type="button" class="btn btn-sm" data-send-video="${esc(it.id)}" data-slot="ref">&rarr; Reference</button>` : ''}
+        ${canAnimate ? `<button type="button" class="btn btn-sm" data-copy-url="${esc(it.url)}">Copy URL</button>` : ''}
+      </div>
+    `;
+  }
+
+  function sendImageToVideo(itemId, slot) {
+    const it = state.library.find((x) => x.id === itemId);
+    if (!it || !isHttpsUrl(it.url)) {
+      toast('Only public HTTPS images can be sent to Agnes Video 2.5', 'warn');
+      return;
+    }
+    if (slot === 'ref') {
+      state.vMode = 'reference';
+      const maxImgs = state.vModel === 'agnes-video-2.5-flash' ? 5 : 8;
+      if (state.vRefImgs.length < maxImgs) state.vRefImgs.push(it.url);
+      renderVideoRefs();
+    } else if (slot === 'last') {
+      state.vMode = 'keyframe';
+      $('lastFrameUrl').value = it.url;
+    } else {
+      state.vMode = 'keyframe';
+      $('firstFrameUrl').value = it.url;
+    }
+    if (!$('videoPrompt').value.trim()) $('videoPrompt').value = it.prompt;
+    syncVideoControls();
+    switchTab('video');
+    toast('Image attached to Video tab', 'ok');
+  }
+
+  // ---- Prompt Enhancement ----
+  async function enhancePrompt(target) {
+    const ta = $(target === 'video' ? 'videoPrompt' : 'imagePrompt');
+    const btn = $(target === 'video' ? 'enhanceVideoBtn' : 'enhanceImageBtn');
+    const raw = ta.value.trim();
+    if (!raw) { toast('Type a short idea first', 'warn'); return; }
+
+    if (state.settings.demoMode) {
+      ta.value = target === 'video'
+        ? raw + '. Smooth slow dolly-in camera movement, rich cinematic rim lighting, realistic motion and natural ambient sound, crisp 720P detail.'
+        : raw + ', dramatic soft studio lighting, intricate textures, balanced cinematic composition, ultra-sharp detail.';
+      saveDraft();
+      toast('Enhanced (Demo)', 'ok');
+      return;
+    }
+    if (!state.keys.length) {
+      toast('Add an API key in Settings first', 'warn');
+      openDrawer();
+      return;
+    }
+
+    btn.disabled = true;
+    const orig = btn.innerHTML;
+    btn.textContent = 'Enhancing...';
+    const sys = target === 'video'
+      ? 'Rewrite the user prompt into one vivid, concise English AI video prompt (max 90 words) covering: subject & setting, action/change, camera movement, lighting/visual style, and ambient sound. Output only the rewritten prompt.'
+      : 'Rewrite the user prompt into one vivid, concise English AI image prompt (max 80 words) covering: subject, setting, visual style, lighting, composition, and fine details. Output only the rewritten prompt.';
+    const res = await callAgnes('/v1/chat/completions', {
+      method: 'POST',
+      payload: {
+        model: state.settings.textModel || 'agnes-3.0-flash',
+        messages: [{ role: 'system', content: sys }, { role: 'user', content: raw }],
+        max_tokens: 220
+      },
+      timeoutMs: 45000
+    });
+    btn.disabled = false;
+    btn.innerHTML = orig;
+
+    const out = res.ok && res.data && res.data.choices && res.data.choices[0] && res.data.choices[0].message && res.data.choices[0].message.content;
+    if (out && out.trim()) {
+      ta.value = out.trim().replace(/^["']|["']$/g, '');
+      saveDraft();
+      toast('Prompt enhanced', 'ok');
+    } else {
+      toast(res.error || 'Could not enhance prompt', 'err');
+    }
+  }
+
+  // ---- Storyboard ----
+  function getActiveStory() {
+    return state.stories.find((s) => s.id === state.activeStoryId) || null;
+  }
+
+  function fmtSrtTime(totalSec) {
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = Math.floor(totalSec % 60);
+    const ms = Math.round((totalSec - Math.floor(totalSec)) * 1000);
+    return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') + ',' + String(ms).padStart(3, '0');
+  }
+
+  function fmtMmSs(totalSec) {
+    const m = Math.floor(totalSec / 60);
+    const s = Math.floor(totalSec % 60);
+    return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  }
+
+  async function buildStoryboard() {
+    if (isBuildingStory) return;
+    const text = $('storyInput').value.trim();
+    if (!text) { toast('Enter an idea or paste a script first', 'warn'); return; }
+    if (!state.settings.demoMode && !state.keys.length) {
+      toast('Add an API key in Settings or enable Demo preview', 'warn');
+      openDrawer();
+      return;
+    }
+
+    const count = Number($('storyCountSel').value) || 4;
+    const style = $('storyStyleSel').value;
+    const ratio = $('storyRatioSel').value;
+    const seconds = $('storySecSel').value;
+    const chain = $('storyChainToggle').getAttribute('aria-checked') === 'true';
+
+    isBuildingStory = true;
+    $('buildStoryboardBtn').disabled = true;
+    $('buildStoryboardBtn').textContent = 'Planning...';
+    updateKeepScreenOn();
+
+    let shots = [];
+    if (state.settings.demoMode) {
+      await new Promise((r) => setTimeout(r, 900));
+      const cams = ['Wide establishing', 'Slow dolly-in', 'Tracking medium', 'Close-up push', 'Low-angle pan', 'Overhead pull-back'];
+      for (let i = 0; i < count; i++) {
+        shots.push({
+          id: uid('shot'),
+          camera: cams[i % cams.length],
+          narration: 'Scene ' + (i + 1) + ': ' + text.slice(0, 70) + (text.length > 70 ? '...' : ''),
+          visualPrompt: style + ', ' + cams[i % cams.length].toLowerCase() + ' of ' + text + ', beat ' + (i + 1) + ' of ' + count + ', expressive lighting and fluid motion.',
+          imageUrl: null,
+          videoId: null,
+          videoUrl: null,
+          demoThumb: null,
+          status: 'idle',
+          error: null
+        });
+      }
+    } else {
+      const prompt = state.sMode === 'script'
+        ? `Split the following script into ${count} video shots (~${seconds}s each) without cutting mid-sentence. Visual style: ${style}. Return ONLY a valid JSON array of objects with keys: "camera" (short camera move), "narration" (exact spoken line for this shot), "visualPrompt" (vivid English visual prompt for AI video generation).\n\nScript:\n${text}`
+        : `Turn this idea into a ${count}-shot cohesive short video storyboard (~${seconds}s per shot). Visual style: ${style}. Return ONLY a valid JSON array of objects with keys: "camera" (short camera move), "narration" (short voiceover line), "visualPrompt" (vivid English visual prompt for AI video generation maintaining consistent characters and mood).\n\nIdea:\n${text}`;
+      const res = await callAgnes('/v1/chat/completions', {
+        method: 'POST',
+        payload: {
+          model: state.settings.textModel || 'agnes-3.0-flash',
+          messages: [{ role: 'user', content: prompt }],
+          max_tokens: 1800
+        },
+        timeoutMs: 60000
+      });
+      if (res.ok && res.data && res.data.choices && res.data.choices[0]) {
+        const raw = String(res.data.choices[0].message.content || '').trim();
+        const match = raw.match(/\[[\s\S]*\]/);
+        const arr = match ? parseJsonSafe(match[0]) : parseJsonSafe(raw);
+        if (Array.isArray(arr) && arr.length) {
+          shots = arr.slice(0, 12).map((o, i) => ({
+            id: uid('shot'),
+            camera: String(o.camera || 'Medium shot').slice(0, 40),
+            narration: String(o.narration || '').trim(),
+            visualPrompt: String(o.visualPrompt || o.visual_prompt || o.prompt || '').trim() || ('Scene ' + (i + 1) + ' of ' + text),
+            imageUrl: null,
+            videoId: null,
+            videoUrl: null,
+            demoThumb: null,
+            status: 'idle',
+            error: null
+          }));
+        }
+      }
+      if (!shots.length) {
+        toast(res.error || 'Could not parse AI storyboard. Try again or add shots manually.', 'err');
+      }
+    }
+
+    isBuildingStory = false;
+    $('buildStoryboardBtn').disabled = false;
+    $('buildStoryboardBtn').textContent = 'Generate Storyboard';
+    updateKeepScreenOn();
+
+    if (shots.length) {
+      const story = {
+        id: uid('sty'),
+        title: text.slice(0, 34) + (text.length > 34 ? '...' : ''),
+        sourceMode: state.sMode,
+        sourceText: text,
+        style,
+        aspectRatio: ratio,
+        seconds: String(seconds),
+        chainKeyframes: chain,
+        shots,
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      state.stories.unshift(story);
+      state.activeStoryId = story.id;
+      saveStories();
+      renderStory();
+      toast('Storyboard ready (' + shots.length + ' shots)', 'ok');
+    }
+  }
+
+  function addBlankShot() {
+    let story = getActiveStory();
+    if (!story) {
+      story = {
+        id: uid('sty'),
+        title: $('storyInput').value.trim().slice(0, 30) || 'Untitled Story',
+        sourceMode: state.sMode,
+        sourceText: $('storyInput').value.trim(),
+        style: $('storyStyleSel').value,
+        aspectRatio: $('storyRatioSel').value,
+        seconds: String($('storySecSel').value),
+        chainKeyframes: $('storyChainToggle').getAttribute('aria-checked') === 'true',
+        shots: [],
+        createdAt: Date.now(),
+        updatedAt: Date.now()
+      };
+      state.stories.unshift(story);
+      state.activeStoryId = story.id;
+    }
+    story.shots.push({
+      id: uid('shot'),
+      camera: 'Medium shot',
+      narration: '',
+      visualPrompt: '',
+      imageUrl: null,
+      videoId: null,
+      videoUrl: null,
+      demoThumb: null,
+      status: 'idle',
+      error: null
+    });
+    saveStories();
+    renderStory();
+  }
+
+  function renderStory() {
+    document.querySelectorAll('[data-smode]').forEach((b) => {
+      const on = b.dataset.smode === state.sMode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    $('storyInput').placeholder = state.sMode === 'script'
+      ? 'Paste your full script or narration text here. AI will split it into timed video shots...'
+      : 'Describe your story idea (e.g., A stray lantern floats through a monsoon night market in Chennai...)';
+
+    const strip = $('savedStoriesStrip');
+    strip.innerHTML = state.stories.slice(0, 8).map((s) => `
+      <button type="button" class="chip ${s.id === state.activeStoryId ? 'active' : ''}" data-open-story="${esc(s.id)}">${esc(s.title)} (${s.shots.length})</button>
+    `).join('');
+
+    const story = getActiveStory();
+    const card = $('storyEditorCard');
+    if (!story) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    const secNum = Number(story.seconds) || 5;
+    const done = story.shots.filter((sh) => sh.status === 'completed').length;
+    $('storyEditorTitle').textContent = story.title;
+    $('storyEditorMeta').textContent = `${story.shots.length} shots \u00b7 ${done} done \u00b7 ~${story.shots.length * secNum}s total \u00b7 ${story.aspectRatio}`;
+    $('runAllShotsBtn').classList.toggle('hidden', state.batchRunning);
+    $('stopBatchBtn').classList.toggle('hidden', !state.batchRunning);
+
+    $('storyShotsList').innerHTML = story.shots.map((sh, i) => {
+      const startS = i * secNum;
+      const endS = startS + secNum;
+      let bCls = 'badge';
+      let bTxt = 'Pending';
+      if (sh.status === 'completed') { bCls += ' free'; bTxt = 'Done'; }
+      else if (sh.status === 'running') { bCls += ' accent'; bTxt = 'Generating...'; }
+      else if (sh.status === 'failed') { bCls += ' err'; bTxt = 'Failed'; }
+      return `
+        <div class="shot-card" data-shot-idx="${i}">
+          <div class="shot-head">
+            <div class="shot-num">
+              <span class="idx">${i + 1}</span>
+              <span>${fmtMmSs(startS)}&ndash;${fmtMmSs(endS)}</span>
+              <span class="badge">${esc(sh.camera || 'Shot')}</span>
+              <span class="${bCls}">${bTxt}</span>
+            </div>
+            <div style="display:flex;gap:4px;">
+              <button type="button" class="btn btn-xs" data-shot-up="${i}" ${i === 0 ? 'disabled' : ''}>&uarr;</button>
+              <button type="button" class="btn btn-xs" data-shot-dn="${i}" ${i === story.shots.length - 1 ? 'disabled' : ''}>&darr;</button>
+              <button type="button" class="btn btn-xs btn-danger" data-shot-del="${i}">&times;</button>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <input type="text" class="input" data-shot-narr="${i}" value="${esc(sh.narration)}" placeholder="Narration / subtitle line">
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <textarea class="textarea compact" data-shot-prompt="${i}" placeholder="Visual video prompt for shot ${i + 1}">${esc(sh.visualPrompt)}</textarea>
+          </div>
+          ${sh.imageUrl ? `<div class="thumb-item" style="margin-bottom:8px;"><img src="${esc(sh.imageUrl)}" alt="Shot ${i + 1} frame"></div>` : ''}
+          ${sh.videoUrl && isHttpsUrl(sh.videoUrl) ? `<div class="media-box"><video controls playsinline preload="metadata" src="${esc(sh.videoUrl)}"></video></div>` : ''}
+          ${sh.demoThumb ? `<div class="media-box"><span class="demo-ribbon">DEMO PREVIEW</span><img src="${esc(sh.demoThumb)}" alt="Demo shot ${i + 1}"></div>` : ''}
+          ${sh.error ? `<div style="font-size:11.5px;color:var(--err);margin-bottom:6px;">${esc(sh.error)}</div>` : ''}
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs" data-shot-img="${i}" ${sh.status === 'running' ? 'disabled' : ''}>Gen Frame</button>
+            <button type="button" class="btn btn-xs btn-soft" data-shot-vid="${i}" ${sh.status === 'running' ? 'disabled' : ''}>${sh.status === 'failed' ? 'Retry Clip' : 'Gen Clip'}</button>
+            ${sh.videoUrl && isHttpsUrl(sh.videoUrl) ? `<button type="button" class="btn btn-xs btn-primary" data-shot-dl="${i}">Save MP4</button>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function runShotImage(story, idx) {
+    const sh = story.shots[idx];
+    if (!sh || !sh.visualPrompt.trim()) { toast('Add a visual prompt for shot ' + (idx + 1), 'warn'); return null; }
+    sh.status = 'running';
+    sh.error = null;
+    renderStory();
+    const imgItem = await generateImage({ prompt: sh.visualPrompt, size: '1K', ratio: story.aspectRatio || '3:4' });
+    if (imgItem && imgItem.status === 'completed' && imgItem.url) {
+      sh.imageUrl = imgItem.url;
+      sh.status = 'idle';
+    } else {
+      sh.status = 'failed';
+      sh.error = (imgItem && imgItem.error) || 'Frame generation failed';
+    }
+    saveStories();
+    renderStory();
+    return sh.imageUrl;
+  }
+
+  function runShotVideo(story, idx) {
+    return new Promise((resolve) => {
+      const sh = story.shots[idx];
+      if (!sh || !sh.visualPrompt.trim()) {
+        toast('Add a visual prompt for shot ' + (idx + 1), 'warn');
+        resolve(false);
+        return;
+      }
+      sh.status = 'running';
+      sh.error = null;
+      renderStory();
+
+      const useKf = isHttpsUrl(sh.imageUrl);
+      const started = startVideoJob({
+        model: state.vModel,
+        mode: useKf ? 'keyframe' : 'text',
+        prompt: sh.visualPrompt,
+        aspectRatio: story.aspectRatio || '3:4',
+        size: state.vModel === 'agnes-video-2.5-flash' ? '720P' : state.vSize,
+        seconds: story.seconds || '5',
+        firstFrame: useKf ? sh.imageUrl : ''
+      }, (doneItem) => {
+        if (doneItem && doneItem.status === 'completed') {
+          sh.status = 'completed';
+          sh.videoId = doneItem.videoId;
+          sh.videoUrl = doneItem.url;
+          sh.demoThumb = doneItem.isDemo ? doneItem.dataUrlThumb : null;
+          sh.error = null;
+        } else {
+          sh.status = 'failed';
+          sh.error = (doneItem && doneItem.error) || 'Clip failed';
+        }
+        saveStories();
+        renderStory();
+        resolve(sh.status === 'completed');
+      });
+      if (!started) {
+        sh.status = 'idle';
+        renderStory();
+        resolve(false);
+      }
+    });
+  }
+
+  async function runAllStoryShots() {
+    const story = getActiveStory();
+    if (!story || state.batchRunning) return;
+    if (!state.settings.demoMode && !state.keys.length) {
+      toast('Add an API key in Settings or enable Demo preview', 'warn');
+      openDrawer();
+      return;
+    }
+    state.batchRunning = true;
+    state.batchAbort = false;
+    renderStory();
+    updateKeepScreenOn();
+
+    for (let i = 0; i < story.shots.length; i++) {
+      if (state.batchAbort) break;
+      const sh = story.shots[i];
+      if (sh.status === 'completed') continue;
+      if (story.chainKeyframes && !sh.imageUrl) {
+        await runShotImage(story, i);
+        if (state.batchAbort) break;
+      }
+      await runShotVideo(story, i);
+      // Pace roughly ~1 req/min divided by key count when calling real API
+      if (!state.settings.demoMode && !state.batchAbort && i + 1 < story.shots.length) {
+        const paceMs = Math.max(5000, Math.floor(60000 / Math.max(1, state.keys.length)) - 8000);
+        await new Promise((r) => setTimeout(r, Math.min(paceMs, 30000)));
+      }
+    }
+
+    state.batchRunning = false;
+    state.batchAbort = false;
+    renderStory();
+    updateKeepScreenOn();
+    toast('Storyboard run finished', 'ok');
+  }
+
+  function exportStorySrt() {
+    const story = getActiveStory();
+    if (!story || !story.shots.length) return;
+    const sec = Number(story.seconds) || 5;
+    const lines = story.shots.map((sh, i) => {
+      const text = (sh.narration || sh.visualPrompt || 'Scene ' + (i + 1)).trim();
+      return `${i + 1}\n${fmtSrtTime(i * sec)} --> ${fmtSrtTime((i + 1) * sec)}\n${text}\n`;
+    }).join('\n');
+    const safeName = story.title.replace(/[^a-z0-9]+/gi, '_').slice(0, 28) || 'storyboard';
+    saveTextDownload(safeName + '.srt', lines, 'application/x-subrip');
+  }
+
+  // ---- Library ----
+  function getFilteredLibrary() {
+    const q = state.libSearch.trim().toLowerCase();
+    return state.library.filter((it) => {
+      if (state.libFilter === 'video' && it.kind !== 'video') return false;
+      if (state.libFilter === 'image' && it.kind !== 'image') return false;
+      if (state.libFilter === 'pending' && it.status === 'completed') return false;
+      if (q && !(String(it.prompt || '').toLowerCase().includes(q) || String(it.model || '').toLowerCase().includes(q))) return false;
+      return true;
+    });
+  }
+
+  function renderLibrary() {
+    document.querySelectorAll('#libFilterChips .chip').forEach((b) => b.classList.toggle('active', b.dataset.lfilter === state.libFilter));
+    const list = getFilteredLibrary();
+    const box = $('libraryContainer');
+    const moreWrap = $('libLoadMoreWrap');
+
+    if (!list.length) {
+      moreWrap.classList.add('hidden');
+      box.innerHTML = `
+        <div class="empty">
+          <div class="empty-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>
+          </div>
+          <h3>${state.library.length ? 'No matching creations' : 'Your studio library is empty'}</h3>
+          <p>${state.library.length ? 'Try another filter or search term.' : 'Generated videos and images are saved here with their prompts, settings, and download links.'}</p>
+          <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+            <button type="button" class="btn btn-sm btn-primary" data-jump-tab="video">Create Video</button>
+            <button type="button" class="btn btn-sm" data-jump-tab="image">Create Image</button>
+            ${!state.keys.length && !state.settings.demoMode ? '<button type="button" class="btn btn-sm btn-soft" id="emptyDemoBtn">Try Demo</button>' : ''}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const limit = state.libPage * 30;
+    const shown = list.slice(0, limit);
+    const left = list.length - shown.length;
+    moreWrap.classList.toggle('hidden', left <= 0);
+    if (left > 0) $('libLoadMoreBtn').textContent = 'Show more (' + left + ' left)';
+
+    box.innerHTML = '<div class="lib-grid">' + shown.map((it) => {
+      let thumb = '<span style="font-size:12px;color:var(--text-3);">' + esc(it.status) + '</span>';
+      if (it.kind === 'image' && isSafeMediaSrc(it.url)) {
+        thumb = `<img src="${esc(it.url)}" alt="${esc(it.prompt)}" loading="lazy">`;
+      } else if (it.kind === 'video') {
+        if (it.isDemo && it.dataUrlThumb) thumb = `<img src="${esc(it.dataUrlThumb)}" alt="Demo video" loading="lazy">`;
+        else if (isHttpsUrl(it.url)) thumb = `<video muted playsinline preload="metadata" src="${esc(it.url)}"></video>`;
+      }
+      return `
+        <article class="lib-item">
+          <div class="lib-thumb" data-open-preview="${esc(it.id)}">
+            ${it.isDemo ? '<span class="demo-ribbon">DEMO</span>' : ''}
+            ${thumb}
+          </div>
+          <div class="lib-body">
+            <div class="lib-meta">
+              <span class="badge ${it.status === 'completed' ? 'free' : it.status === 'failed' ? 'err' : 'accent'}">${esc(it.kind === 'video' ? 'Video' : 'Image')}</span>
+              ${it.seconds ? `<span class="badge">${esc(it.seconds)}s</span>` : ''}
+              <span class="badge">${esc(it.aspectRatio || '')}</span>
+              ${it.size ? `<span class="badge">${esc(it.size)}</span>` : ''}
+            </div>
+            <div class="lib-prompt">${esc(it.prompt)}</div>
+            <div class="lib-actions">
+              ${it.status === 'completed' ? `<button type="button" class="btn btn-xs btn-primary" data-dl-item="${esc(it.id)}">Save</button>` : ''}
+              <button type="button" class="btn btn-xs" data-reuse-item="${esc(it.id)}">Reuse</button>
+              ${it.kind === 'image' && isHttpsUrl(it.url) ? `<button type="button" class="btn btn-xs btn-soft" data-send-video="${esc(it.id)}" data-slot="first">Animate</button>` : ''}
+              ${it.kind === 'video' && it.status === 'failed' ? `<button type="button" class="btn btn-xs btn-soft" data-retry-item="${esc(it.id)}">Retry</button>` : ''}
+              <button type="button" class="btn btn-xs btn-danger" data-del-item="${esc(it.id)}">Del</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('') + '</div>';
+  }
+
+  // ---- Drawer & Keys ----
+  function openDrawer() {
+    renderKeyList();
+    applyThemeAndPerf();
+    $('drawerBackdrop').classList.add('open');
+    $('settingsDrawer').classList.add('open');
+  }
+
+  function closeDrawer() {
+    $('drawerBackdrop').classList.remove('open');
+    $('settingsDrawer').classList.remove('open');
+  }
+
+  function maskKey(k) {
+    const t = String(k || '').trim();
+    if (t.length <= 8) return '\u2022\u2022\u2022\u2022';
+    return t.slice(0, 4) + '\u2022\u2022\u2022\u2022' + t.slice(-4);
+  }
+
+  function renderKeyList() {
+    const box = $('keyListContainer');
+    if (!state.keys.length) {
+      box.innerHTML = '<div style="font-size:12px;color:var(--text-3);margin-top:8px;">No API keys saved yet.</div>';
+      return;
+    }
+    box.innerHTML = state.keys.map((k, i) => `
+      <div class="key-item">
+        <div class="key-info">
+          <div class="key-label">${esc(k.label || 'Key #' + (i + 1))} ${k.lastStatus === 'ok' ? '<span class="badge free">OK</span>' : k.lastStatus === 'err' ? '<span class="badge err">Error</span>' : ''}</div>
+          <div class="key-mask">${esc(maskKey(k.key))}</div>
+        </div>
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="btn btn-xs" data-test-key="${esc(k.id)}">Test</button>
+          <button type="button" class="btn btn-xs btn-danger" data-rm-key="${esc(k.id)}">&times;</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function testKey(id) {
+    const k = state.keys.find((x) => x.id === id);
+    if (!k) return;
+    toast('Testing key...', '');
+    const res = await callAgnes('/v1/chat/completions', {
+      method: 'POST',
+      payload: { model: state.settings.textModel || 'agnes-3.0-flash', messages: [{ role: 'user', content: 'hi' }], max_tokens: 4 },
+      timeoutMs: 25000,
+      specificKey: k.key
+    });
+    k.lastStatus = res.ok ? 'ok' : 'err';
+    k.lastTestedAt = Date.now();
+    saveKeys();
+    renderKeyList();
+    toast(res.ok ? 'Key verified!' : ('Key test failed: ' + res.error), res.ok ? 'ok' : 'err');
+  }
+
+  // ---- Modals ----
+  function openPickerModal(httpsOnly, cb) {
+    pickerCallback = cb;
+    const imgs = state.library.filter((x) => x.kind === 'image' && x.status === 'completed' && !x.isDemo && (httpsOnly ? isHttpsUrl(x.url) : isSafeMediaSrc(x.url)));
+    $('pickerTitle').textContent = httpsOnly ? 'Pick Generated Image (HTTPS)' : 'Pick Image from Library';
+    const body = $('pickerBody');
+    if (!imgs.length) {
+      body.innerHTML = '<div style="font-size:13px;color:var(--text-2);text-align:center;padding:24px 8px;">No ' + (httpsOnly ? 'HTTPS ' : '') + 'images in your library yet. Generate an image in the Image tab first.</div>';
+    } else {
+      body.innerHTML = '<div class="picker-grid">' + imgs.map((im) => `
+        <button type="button" class="picker-tile" data-pick-src="${esc(im.url)}">
+          <img src="${esc(im.url)}" alt="${esc(im.prompt)}">
+        </button>
+      `).join('') + '</div>';
+    }
+    $('pickerModal').classList.add('open');
+  }
+
+  function closePickerModal() {
+    $('pickerModal').classList.remove('open');
+    pickerCallback = null;
+  }
+
+  function openPreviewModal(id) {
+    const it = state.library.find((x) => x.id === id);
+    if (!it) return;
+    $('previewTitle').textContent = (it.kind === 'video' ? 'Video' : 'Image') + (it.isDemo ? ' (Demo)' : '');
+    let media = '';
+    if (it.kind === 'image' && isSafeMediaSrc(it.url)) {
+      media = `<img src="${esc(it.url)}" alt="${esc(it.prompt)}" style="border-radius:12px;margin:0 auto;max-height:52dvh;">`;
+    } else if (it.kind === 'video') {
+      if (it.isDemo && it.dataUrlThumb) media = `<img src="${esc(it.dataUrlThumb)}" alt="Demo video" style="border-radius:12px;margin:0 auto;">`;
+      else if (isHttpsUrl(it.url)) media = `<video id="previewVideoEl" controls playsinline src="${esc(it.url)}" style="border-radius:12px;width:100%;max-height:52dvh;"></video>`;
+    }
+    $('previewBody').innerHTML = media + `
+      <div style="margin-top:12px;font-size:13px;">${esc(it.prompt)}</div>
+      <div class="chip-row" style="margin-top:8px;">
+        <span class="badge">${esc(it.model || '')}</span>
+        ${it.seconds ? `<span class="badge">${esc(it.seconds)}s</span>` : ''}
+        ${it.aspectRatio ? `<span class="badge">${esc(it.aspectRatio)}</span>` : ''}
+        ${it.size ? `<span class="badge">${esc(it.size)}</span>` : ''}
+      </div>
+      ${it.error ? `<div style="font-size:12px;color:var(--err);margin-top:8px;">${esc(it.error)}</div>` : ''}
+    `;
+    $('previewFoot').innerHTML = `
+      ${it.status === 'completed' ? `<button type="button" class="btn btn-sm btn-primary" data-dl-item="${esc(it.id)}">Save</button>` : ''}
+      ${isHttpsUrl(it.url) ? `<button type="button" class="btn btn-sm" data-copy-url="${esc(it.url)}">Copy URL</button>` : ''}
+      <button type="button" class="btn btn-sm" id="previewCloseFootBtn">Close</button>
+    `;
+    $('previewModal').classList.add('open');
+  }
+
+  function closePreviewModal() {
+    const v = $('previewVideoEl');
+    if (v) { try { v.pause(); v.removeAttribute('src'); v.load(); } catch (_) {} }
+    $('previewBody').innerHTML = '';
+    $('previewModal').classList.remove('open');
+  }
+
+  function askConfirm(title, message, cb) {
+    $('confirmTitle').textContent = title;
+    $('confirmMessage').textContent = message;
+    confirmCallback = cb;
+    $('confirmModal').classList.add('open');
+  }
+
+  function closeConfirm(yes) {
+    $('confirmModal').classList.remove('open');
+    const cb = confirmCallback;
+    confirmCallback = null;
+    if (cb) cb(!!yes);
+  }
+
+  // ---- Backup ----
+  function exportBackup() {
+    const includeKeys = $('backupIncludeKeys').checked;
+    const payload = {
+      app: 'ReelZ AI',
+      version: '1.0.0',
+      exportedAt: new Date().toISOString(),
+      settings: state.settings,
+      stories: state.stories,
+      library: state.library.map((it) => ({ ...it, dataUrlThumb: null })),
+      keys: includeKeys ? state.keys : []
+    };
+    saveTextDownload('reelzai_backup_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(payload, null, 2), 'application/json');
+  }
+
+  function importBackup(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const data = parseJsonSafe(reader.result);
+      if (!data || data.app !== 'ReelZ AI') { toast('Invalid ReelZ AI backup file', 'err'); return; }
+      if (data.settings) { state.settings = { ...DEFAULT_SETTINGS, ...data.settings }; saveSettings(); }
+      if (Array.isArray(data.stories)) { state.stories = data.stories; state.activeStoryId = state.stories[0] ? state.stories[0].id : null; saveStories(); }
+      if (Array.isArray(data.library)) { state.library = data.library; saveLibrary(); }
+      if (Array.isArray(data.keys) && data.keys.length) { state.keys = data.keys; saveKeys(); }
+      applyThemeAndPerf();
+      syncVideoControls();
+      syncImageControls();
+      renderKeyList();
+      renderVideoQueue();
+      renderLatestImage();
+      renderStory();
+      renderLibrary();
+      toast('Backup imported', 'ok');
+    };
+    reader.readAsText(file);
+  }
+
+  // ---- Starter Inspiration ----
+  function renderInspo() {
+    $('videoInspoGrid').innerHTML = VIDEO_INSPO.map((p, i) => `
+      <button type="button" class="inspo-card" data-vinspo="${i}">
+        <span class="inspo-bar" style="background:${p.color};"></span>
+        <span class="inspo-title">${esc(p.title)}</span>
+        <span class="inspo-text">${esc(p.prompt)}</span>
+        <span class="card-sub">${p.ratio} &middot; ${p.sec}s</span>
+      </button>
+    `).join('');
+    $('imageInspoGrid').innerHTML = IMAGE_INSPO.map((p, i) => `
+      <button type="button" class="inspo-card" data-iinspo="${i}">
+        <span class="inspo-bar" style="background:${p.color};"></span>
+        <span class="inspo-title">${esc(p.title)}</span>
+        <span class="inspo-text">${esc(p.prompt)}</span>
+        <span class="card-sub">${p.ratio} &middot; ${p.size}</span>
+      </button>
+    `).join('');
+  }
+
+  // ---- Wire Events ----
+  function bindEvents() {
+    // Dock & Header
+    document.querySelectorAll('.dock-btn').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    $('keyStatusBtn').addEventListener('click', openDrawer);
+    $('headerSettingsBtn').addEventListener('click', openDrawer);
+    $('dockSettingsBtn').addEventListener('click', openDrawer);
+    $('closeDrawerBtn').addEventListener('click', closeDrawer);
+    $('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    $('bannerAddKeyBtn').addEventListener('click', () => { openDrawer(); setTimeout(() => $('newKeyInput').focus(), 100); });
+    $('bannerDemoBtn').addEventListener('click', () => {
+      state.settings.demoMode = true;
+      saveSettings();
+      applyThemeAndPerf();
+      updateKeyStatusUI();
+      toast('Demo preview enabled', 'ok');
+    });
+
+    // Video tab
+    document.querySelectorAll('[data-vmode]').forEach((b) => b.addEventListener('click', () => { state.vMode = b.dataset.vmode; syncVideoControls(); }));
+    $('videoPrompt').addEventListener('input', saveDraft);
+    $('clearVideoBtn').addEventListener('click', () => { $('videoPrompt').value = ''; saveDraft(); });
+    $('enhanceVideoBtn').addEventListener('click', () => enhancePrompt('video'));
+    $('videoStyleChips').addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      const snippet = btn.dataset.style;
+      const cur = $('videoPrompt').value.trim();
+      if (cur.includes(snippet)) {
+        $('videoPrompt').value = cur.replace(', ' + snippet, '').replace(snippet, '').trim();
+        btn.classList.remove('active');
+      } else {
+        $('videoPrompt').value = cur ? (cur.replace(/[,\s]+$/, '') + ', ' + snippet) : snippet;
+        btn.classList.add('active');
+      }
+      saveDraft();
+    });
+    $('pickFirstFrameBtn').addEventListener('click', () => openPickerModal(true, (url) => { $('firstFrameUrl').value = url; }));
+    $('pickLastFrameBtn').addEventListener('click', () => openPickerModal(true, (url) => { $('lastFrameUrl').value = url; }));
+    $('addRefImgBtn').addEventListener('click', () => {
+      const max = state.vModel === 'agnes-video-2.5-flash' ? 5 : 8;
+      if (state.vRefImgs.length >= max) { toast('Max ' + max + ' reference images', 'warn'); return; }
+      state.vRefImgs.push('');
+      renderVideoRefs();
+    });
+    $('pickRefImgBtn').addEventListener('click', () => {
+      const max = state.vModel === 'agnes-video-2.5-flash' ? 5 : 8;
+      if (state.vRefImgs.length >= max) { toast('Max ' + max + ' reference images', 'warn'); return; }
+      openPickerModal(true, (url) => { state.vRefImgs.push(url); renderVideoRefs(); });
+    });
+    $('addRefAudBtn').addEventListener('click', () => {
+      if (state.vRefAuds.length >= 3) { toast('Max 3 reference audio URLs', 'warn'); return; }
+      state.vRefAuds.push('');
+      renderVideoRefs();
+    });
+    $('referencePanel').addEventListener('input', (e) => {
+      if (e.target.dataset.rimgIdx != null) state.vRefImgs[Number(e.target.dataset.rimgIdx)] = e.target.value;
+      if (e.target.dataset.raudIdx != null) state.vRefAuds[Number(e.target.dataset.raudIdx)] = e.target.value;
+    });
+    $('referencePanel').addEventListener('click', (e) => {
+      const rmI = e.target.closest('[data-rm-rimg]');
+      if (rmI) { state.vRefImgs.splice(Number(rmI.dataset.rmRimg), 1); renderVideoRefs(); return; }
+      const rmA = e.target.closest('[data-rm-raud]');
+      if (rmA) { state.vRefAuds.splice(Number(rmA.dataset.rmRaud), 1); renderVideoRefs(); return; }
+      const ins = e.target.closest('[data-insert-tag]');
+      if (ins) {
+        const tag = ins.dataset.insertTag;
+        const ta = $('videoPrompt');
+        ta.value = (ta.value ? ta.value.trimEnd() + ' ' : '') + tag + ' ';
+        ta.focus();
+        saveDraft();
+      }
+    });
+
+    $('videoModelGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('.model-card');
+      if (!b) return;
+      state.vModel = b.dataset.vmodel;
+      syncVideoControls();
+    });
+    $('videoDurGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('.pill-opt');
+      if (!b) return;
+      state.vSec = b.dataset.sec;
+      syncVideoControls();
+    });
+    $('videoRatioGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('.pill-opt');
+      if (!b) return;
+      state.vRatio = b.dataset.ratio;
+      syncVideoControls();
+    });
+    $('videoSizeGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('.pill-opt');
+      if (!b || b.disabled) return;
+      state.vSize = b.dataset.vsize;
+      syncVideoControls();
+    });
+    $('retryToggleBtn').addEventListener('click', () => {
+      state.settings.retryEnabled = !state.settings.retryEnabled;
+      saveSettings();
+      syncVideoControls();
+    });
+    $('retryIntervalSel').addEventListener('change', (e) => { state.settings.retryIntervalSec = Number(e.target.value); saveSettings(); });
+    $('retryMaxMinSel').addEventListener('change', (e) => { state.settings.retryMaxMin = Number(e.target.value); saveSettings(); });
+
+    $('generateVideoBtn').addEventListener('click', () => {
+      startVideoJob({
+        model: state.vModel,
+        mode: state.vMode,
+        prompt: $('videoPrompt').value,
+        aspectRatio: state.vRatio,
+        size: state.vSize,
+        seconds: state.vSec,
+        seed: $('videoSeed').value,
+        firstFrame: $('firstFrameUrl').value.trim(),
+        lastFrame: $('lastFrameUrl').value.trim(),
+        images: state.vRefImgs,
+        audios: state.vRefAuds
+      });
+    });
+
+    $('videoInspoGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-vinspo]');
+      if (!b) return;
+      const p = VIDEO_INSPO[Number(b.dataset.vinspo)];
+      if (!p) return;
+      state.vMode = 'text';
+      state.vRatio = p.ratio;
+      state.vSec = p.sec;
+      $('videoPrompt').value = p.prompt;
+      syncVideoControls();
+      saveDraft();
+      toast('Loaded starter prompt', 'ok');
+    });
+
+    // Image tab
+    $('imagePrompt').addEventListener('input', saveDraft);
+    $('clearImageBtn').addEventListener('click', () => { $('imagePrompt').value = ''; saveDraft(); });
+    $('enhanceImageBtn').addEventListener('click', () => enhancePrompt('image'));
+    $('imageModelGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('.model-card');
+      if (!b) return;
+      state.iModel = b.dataset.imodel;
+      syncImageControls();
+    });
+    $('imageSizeGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('.pill-opt');
+      if (!b) return;
+      state.iSize = b.dataset.isize;
+      syncImageControls();
+    });
+    $('imgPickFileBtn').addEventListener('click', () => $('imgFileInput').click());
+    $('imgFileInput').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      for (const f of files) {
+        if (state.iRefImgs.length >= 6) { toast('Max 6 reference photos', 'warn'); break; }
+        try {
+          const dataUrl = await compressImageFile(f);
+          state.iRefImgs.push({ src: dataUrl });
+        } catch (err) {
+          toast(err.message || 'Image error', 'err');
+        }
+      }
+      e.target.value = '';
+      renderImageRefs();
+    });
+    $('imgPickLibBtn').addEventListener('click', () => {
+      if (state.iRefImgs.length >= 6) { toast('Max 6 reference photos', 'warn'); return; }
+      openPickerModal(false, (url) => { state.iRefImgs.push({ src: url }); renderImageRefs(); });
+    });
+    $('imgAddUrlBtn').addEventListener('click', () => $('imgRefUrlRow').classList.toggle('hidden'));
+    $('imgRefUrlSaveBtn').addEventListener('click', () => {
+      const u = $('imgRefUrlInput').value.trim();
+      if (!isHttpsUrl(u)) { toast('Enter a valid https:// URL', 'err'); return; }
+      state.iRefImgs.push({ src: u });
+      $('imgRefUrlInput').value = '';
+      $('imgRefUrlRow').classList.add('hidden');
+      renderImageRefs();
+    });
+    $('imgRefThumbs').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-rm-iref]');
+      if (!b) return;
+      state.iRefImgs.splice(Number(b.dataset.rmIref), 1);
+      renderImageRefs();
+    });
+    $('generateImageBtn').addEventListener('click', () => generateImage());
+    $('imageInspoGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-iinspo]');
+      if (!b) return;
+      const p = IMAGE_INSPO[Number(b.dataset.iinspo)];
+      if (!p) return;
+      state.iSize = p.size;
+      $('imageRatioSel').value = p.ratio;
+      $('imagePrompt').value = p.prompt;
+      syncImageControls();
+      saveDraft();
+      toast('Loaded image idea', 'ok');
+    });
+
+    // Story tab
+    document.querySelectorAll('[data-smode]').forEach((b) => b.addEventListener('click', () => { state.sMode = b.dataset.smode; renderStory(); }));
+    $('storyChainToggle').addEventListener('click', () => {
+      const cur = $('storyChainToggle').getAttribute('aria-checked') === 'true';
+      $('storyChainToggle').setAttribute('aria-checked', String(!cur));
+      const s = getActiveStory();
+      if (s) { s.chainKeyframes = !cur; saveStories(); }
+    });
+    $('buildStoryboardBtn').addEventListener('click', buildStoryboard);
+    $('addBlankShotBtn').addEventListener('click', addBlankShot);
+    $('newStoryBtn').addEventListener('click', () => {
+      state.activeStoryId = null;
+      $('storyInput').value = '';
+      renderStory();
+    });
+    $('savedStoriesStrip').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-open-story]');
+      if (!b) return;
+      state.activeStoryId = b.dataset.openStory;
+      const s = getActiveStory();
+      if (s) {
+        $('storyInput').value = s.sourceText || '';
+        $('storyRatioSel').value = s.aspectRatio || '3:4';
+        $('storySecSel').value = s.seconds || '5';
+        $('storyChainToggle').setAttribute('aria-checked', String(!!s.chainKeyframes));
+      }
+      renderStory();
+    });
+    $('runAllShotsBtn').addEventListener('click', runAllStoryShots);
+    $('stopBatchBtn').addEventListener('click', () => { state.batchAbort = true; toast('Stopping after current shot...', 'warn'); });
+    $('exportSrtBtn').addEventListener('click', exportStorySrt);
+    $('copyScriptBtn').addEventListener('click', () => {
+      const s = getActiveStory();
+      if (!s) return;
+      const txt = s.shots.map((sh, i) => `Shot ${i + 1} (${sh.camera}):\n${sh.narration}\nVisual: ${sh.visualPrompt}`).join('\n\n');
+      copyText(txt);
+    });
+    $('storyShotsList').addEventListener('input', (e) => {
+      const s = getActiveStory();
+      if (!s) return;
+      if (e.target.dataset.shotNarr != null) { s.shots[Number(e.target.dataset.shotNarr)].narration = e.target.value; saveStories(); }
+      if (e.target.dataset.shotPrompt != null) { s.shots[Number(e.target.dataset.shotPrompt)].visualPrompt = e.target.value; saveStories(); }
+    });
+    $('storyShotsList').addEventListener('click', (e) => {
+      const s = getActiveStory();
+      if (!s) return;
+      const up = e.target.closest('[data-shot-up]');
+      if (up) { const i = Number(up.dataset.shotUp); if (i > 0) { [s.shots[i - 1], s.shots[i]] = [s.shots[i], s.shots[i - 1]]; saveStories(); renderStory(); } return; }
+      const dn = e.target.closest('[data-shot-dn]');
+      if (dn) { const i = Number(dn.dataset.shotDn); if (i < s.shots.length - 1) { [s.shots[i + 1], s.shots[i]] = [s.shots[i], s.shots[i + 1]]; saveStories(); renderStory(); } return; }
+      const del = e.target.closest('[data-shot-del]');
+      if (del) { s.shots.splice(Number(del.dataset.shotDel), 1); saveStories(); renderStory(); return; }
+      const img = e.target.closest('[data-shot-img]');
+      if (img) { runShotImage(s, Number(img.dataset.shotImg)); return; }
+      const vid = e.target.closest('[data-shot-vid]');
+      if (vid) { runShotVideo(s, Number(vid.dataset.shotVid)); return; }
+      const dl = e.target.closest('[data-shot-dl]');
+      if (dl) {
+        const sh = s.shots[Number(dl.dataset.shotDl)];
+        if (sh && sh.videoUrl) downloadItem({ kind: 'video', url: sh.videoUrl, createdAt: Date.now(), isDemo: false });
+      }
+    });
+
+    // Library tab
+    $('libFilterChips').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-lfilter]');
+      if (!b) return;
+      state.libFilter = b.dataset.lfilter;
+      state.libPage = 1;
+      renderLibrary();
+    });
+    $('libSearchInput').addEventListener('input', (e) => {
+      clearTimeout(libSearchTimer);
+      libSearchTimer = setTimeout(() => {
+        state.libSearch = e.target.value;
+        state.libPage = 1;
+        renderLibrary();
+      }, 65);
+    });
+    $('libLoadMoreBtn').addEventListener('click', () => { state.libPage++; renderLibrary(); });
+    $('libClearBtn').addEventListener('click', () => {
+      if (!state.library.length) return;
+      askConfirm('Clear Library', 'Remove all saved items from this device? (Files already downloaded to your phone remain safe.)', (yes) => {
+        if (!yes) return;
+        Array.from(activeJobs.keys()).forEach((id) => cancelJob(id));
+        state.library = [];
+        state.latestImageId = null;
+        saveLibrary();
+        renderLibrary();
+        renderVideoQueue();
+        renderLatestImage();
+        toast('Library cleared', 'ok');
+      });
+    });
+
+    // Delegated item actions
+    document.body.addEventListener('click', (e) => {
+      const ext = e.target.closest('.ext-link');
+      if (ext) {
+        e.preventDefault();
+        openExternal(ext.dataset.url || ext.getAttribute('href'));
+        return;
+      }
+      const dl = e.target.closest('[data-dl-item]');
+      if (dl) { downloadItem(state.library.find((x) => x.id === dl.dataset.dlItem)); return; }
+      const cp = e.target.closest('[data-copy-url]');
+      if (cp) { copyText(cp.dataset.copyUrl); return; }
+      const cj = e.target.closest('[data-cancel-job]');
+      if (cj) { cancelJob(cj.dataset.cancelJob); return; }
+      const rt = e.target.closest('[data-retry-item]');
+      if (rt) { retryVideoItem(state.library.find((x) => x.id === rt.dataset.retryItem)); return; }
+      const sv = e.target.closest('[data-send-video]');
+      if (sv) { sendImageToVideo(sv.dataset.sendVideo, sv.dataset.slot); return; }
+      const ru = e.target.closest('[data-reuse-item]');
+      if (ru) {
+        const it = state.library.find((x) => x.id === ru.dataset.reuseItem);
+        if (!it) return;
+        if (it.kind === 'video') {
+          $('videoPrompt').value = it.prompt || '';
+          if (it.aspectRatio) state.vRatio = it.aspectRatio;
+          if (it.seconds) state.vSec = String(it.seconds);
+          syncVideoControls();
+          switchTab('video');
+        } else {
+          $('imagePrompt').value = it.prompt || '';
+          if (it.aspectRatio) $('imageRatioSel').value = it.aspectRatio;
+          if (it.size) state.iSize = it.size;
+          syncImageControls();
+          switchTab('image');
+        }
+        saveDraft();
+        toast('Loaded prompt', 'ok');
+        return;
+      }
+      const di = e.target.closest('[data-del-item]');
+      if (di) {
+        const id = di.dataset.delItem;
+        if (activeJobs.has(id)) cancelJob(id);
+        state.library = state.library.filter((x) => x.id !== id);
+        saveLibrary();
+        renderLibrary();
+        renderVideoQueue();
+        return;
+      }
+      const op = e.target.closest('[data-open-preview]');
+      if (op) { openPreviewModal(op.dataset.openPreview); return; }
+      const jt = e.target.closest('[data-jump-tab]');
+      if (jt) { switchTab(jt.dataset.jumpTab); return; }
+      if (e.target && e.target.id === 'emptyDemoBtn') {
+        state.settings.demoMode = true;
+        saveSettings();
+        applyThemeAndPerf();
+        updateKeyStatusUI();
+        switchTab('video');
+        toast('Demo preview enabled', 'ok');
+        return;
+      }
+      if (e.target && e.target.id === 'previewCloseFootBtn') { closePreviewModal(); return; }
+    });
+
+    // Drawer controls
+    $('addKeyBtn').addEventListener('click', () => {
+      const val = $('newKeyInput').value.trim();
+      if (!val || val.length < 8) { toast('Paste a valid API key', 'err'); return; }
+      if (state.keys.some((k) => k.key === val)) { toast('Key already added', 'warn'); return; }
+      const label = $('newKeyLabel').value.trim() || ('Key #' + (state.keys.length + 1));
+      state.keys.push({ id: uid('key'), label, key: val, lastStatus: null, lastTestedAt: null });
+      $('newKeyInput').value = '';
+      $('newKeyLabel').value = '';
+      state.settings.demoMode = false;
+      saveSettings();
+      saveKeys();
+      applyThemeAndPerf();
+      renderKeyList();
+      toast('API key saved on device', 'ok');
+    });
+    $('keyListContainer').addEventListener('click', (e) => {
+      const t = e.target.closest('[data-test-key]');
+      if (t) { testKey(t.dataset.testKey); return; }
+      const r = e.target.closest('[data-rm-key]');
+      if (r) {
+        state.keys = state.keys.filter((k) => k.id !== r.dataset.rmKey);
+        state.activeKeyIdx = 0;
+        saveKeys();
+        renderKeyList();
+        toast('Key removed', 'ok');
+      }
+    });
+    $('demoModeToggle').addEventListener('click', () => {
+      state.settings.demoMode = !state.settings.demoMode;
+      saveSettings();
+      applyThemeAndPerf();
+      updateKeyStatusUI();
+    });
+    $('keepScreenToggle').addEventListener('click', () => {
+      state.settings.keepScreenOn = !state.settings.keepScreenOn;
+      saveSettings();
+      applyThemeAndPerf();
+      updateKeepScreenOn();
+    });
+    $('domainSel').addEventListener('change', (e) => { state.settings.domain = e.target.value; saveSettings(); toast('API domain updated', 'ok'); });
+    $('textModelSel').addEventListener('change', (e) => { state.settings.textModel = e.target.value; saveSettings(); });
+    $('perfTierGrid').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-tier]');
+      if (!b) return;
+      state.settings.perfTier = b.dataset.tier;
+      state.settings.perfAutoCap = null;
+      saveSettings();
+      applyThemeAndPerf();
+    });
+    $('themeChips').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-theme-opt]');
+      if (!b) return;
+      state.settings.theme = b.dataset.themeOpt;
+      saveSettings();
+      applyThemeAndPerf();
+    });
+    $('accentSwatches').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-accent-opt]');
+      if (!b) return;
+      state.settings.accent = b.dataset.accentOpt;
+      saveSettings();
+      applyThemeAndPerf();
+    });
+    $('exportBackupBtn').addEventListener('click', exportBackup);
+    $('importBackupBtn').addEventListener('click', () => $('importBackupInput').click());
+    $('importBackupInput').addEventListener('change', (e) => { importBackup(e.target.files[0]); e.target.value = ''; });
+
+    // Modals
+    $('closePickerBtn').addEventListener('click', closePickerModal);
+    $('pickerModal').addEventListener('click', (e) => {
+      if (e.target === $('pickerModal')) closePickerModal();
+      const t = e.target.closest('[data-pick-src]');
+      if (t && pickerCallback) { const cb = pickerCallback; closePickerModal(); cb(t.dataset.pickSrc); }
+    });
+    $('closePreviewBtn').addEventListener('click', closePreviewModal);
+    $('previewModal').addEventListener('click', (e) => { if (e.target === $('previewModal')) closePreviewModal(); });
+    $('closeConfirmBtn').addEventListener('click', () => closeConfirm(false));
+    $('confirmCancelBtn').addEventListener('click', () => closeConfirm(false));
+    $('confirmOkBtn').addEventListener('click', () => closeConfirm(true));
+    $('confirmModal').addEventListener('click', (e) => { if (e.target === $('confirmModal')) closeConfirm(false); });
+
+    document.addEventListener('visibilitychange', () => {
+      updateQueueClock();
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+    });
+  }
+
+  function init() {
+    loadAll();
+    renderInspo();
+    bindEvents();
+    if (window.AndroidBridge && typeof window.AndroidBridge.getHardwareProfileJson === 'function') {
+      try { window.onNativeHardwareProfile(window.AndroidBridge.getHardwareProfileJson()); } catch (_) {}
+    }
+    applyThemeAndPerf();
+    updateKeyStatusUI();
+    syncVideoControls();
+    syncImageControls();
+    renderVideoRefs();
+    renderImageRefs();
+    renderVideoQueue();
+    renderLatestImage();
+    renderStory();
+    setTimeout(runJankProbe, 800);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
